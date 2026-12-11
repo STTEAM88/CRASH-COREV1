@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AVIATOR • NEXT CRASH UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #101935 0%, #060913 58%, #030408 100%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #0b1122 0%, #060912 100%);
+      border: 1.5px solid rgba(96, 165, 250, 0.35);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(59, 130, 246, 0.16);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    .brand-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #e2e8f0;
+    }
+
+    .pro-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .screen {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sec-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .site-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .site-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(96, 165, 250, 0.55);
+    }
+
+    .site-card.active {
+      border-color: #60a5fa;
+      background: rgba(30, 58, 138, 0.35);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+    }
+
+    .site-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .b-1x { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
+    .b-mel { background: linear-gradient(135deg, #ca8a04, #1e293b); }
+    .b-dk { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+    .b-hg { background: linear-gradient(135deg, #0d9488, #1e3a8a); }
+
+    .site-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .alt-site-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alt-note {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+
+    .text-in {
+      width: 100%;
+      background: #060913;
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .text-in:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-log {
+      background: #050811;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #93c5fd;
+    }
+
+    .err-msg {
+      min-height: 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f87171;
+      text-align: center;
+    }
+
+    /* Next Crash Ring Stage */
+    .crash-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .crash-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #f8fafc;
+    }
+
+    .glow-ring {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(6, 9, 19, 0.95) 72%);
+      border: 4px solid #60a5fa;
+      box-shadow:
+        0 0 24px rgba(96, 165, 250, 0.85),
+        0 0 52px rgba(37, 99, 235, 0.5),
+        inset 0 0 24px rgba(96, 165, 250, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .mult-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(147, 197, 253, 0.9);
+    }
+
+    .mult-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #93c5fd;
+    }
+
+    .mode-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 9px;
+      padding: 7px 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.selected {
+      border-color: #60a5fa;
+      background: rgba(37, 99, 235, 0.35);
+      color: #ffffff;
+    }
+
+    .meta-line {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 0 2px;
+    }
+
+    .meta-line strong {
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-shell">
+    <div class="top-bar">
+      <div class="brand-left">
+        <span class="brand-dot"></span>
+        <span class="brand-name" id="headerSiteTag">CRASH SUITE</span>
+      </div>
+      <span class="pro-pill">SIMULATOR</span>
+    </div>
+
+    <!-- Step 1: Choose Site + Alternative Custom Site Option -->
+    <div id="siteScreen" class="screen">
+      <div class="sec-heading">CHOOSE SITE</div>
+
+      <div class="site-grid" id="siteGrid">
+        <div class="site-card active" data-site="1xBet" onclick="pickPresetSite(this)">
+          <div class="site-badge b-1x">1X</div>
+          <div class="site-title">1xBet</div>
+        </div>
+        <div class="site-card" data-site="Melbet" onclick="pickPresetSite(this)">
+          <div class="site-badge b-mel">MEL</div>
+          <div class="site-title">Melbet</div>
+        </div>
+        <div class="site-card" data-site="DKWin" onclick="pickPresetSite(this)">
+          <div class="site-badge b-dk">DK</div>
+          <div class="site-title">DKWin</div>
+        </div>
+        <div class="site-card" data-site="HGNice" onclick="pickPresetSite(this)">
+          <div class="site-badge b-hg">HG</div>
+          <div class="site-title">HGNice</div>
+        </div>
+      </div>
+
+      <div class="alt-site-box">
+        <div class="alt-note">এই সাইটগুলোতে খেলেন না বা অন্য কোনো সাইট ব্যবহার করেন? নিচে নিজের সাইটের নাম লিখে সেট করুন:</div>
+        <input type="text" id="customSiteInput" class="text-in" placeholder="অন্য সাইটের নাম লিখুন (যেমন: WinBD, Babu88...)" />
+        <button class="btn-secondary" onclick="applyCustomSite()">অন্য সাইট সেট করুন</button>
+      </div>
+
+      <div class="status-log" id="connectLog">
+        Selected: 1xBet<br/>
+        Status: Ready to initialize mode
+      </div>
+
+      <button class="btn-primary" onclick="goToPassScreen()">Continue to Access Key</button>
+    </div>
+
+    <!-- Step 2: Password Gate -->
+    <div id="passScreen" class="screen hidden">
+      <div class="sec-heading">ACCESS VERIFICATION</div>
+      <div class="alt-note" style="text-align:center;">
+        Target Site: <strong id="lockSiteLabel" style="color:#e2e8f0;">1xBet</strong><br/>
+        কন্টিনিউ করতে অ্যাক্সেস পাসওয়ার্ড দিন (Demo Key: <strong>TUSHAR4T7</strong>)
+      </div>
+
+      <input type="password" id="passInput" class="text-in" style="text-align:center; letter-spacing:1.5px;" placeholder="Enter Access Key" />
+      <div class="err-msg" id="passErr"></div>
+
+      <button class="btn-primary" onclick="verifyPass()">Unlock Next Crash View</button>
+      <button class="btn-secondary" onclick="backToSiteScreen()">Change Site</button>
+    </div>
+
+    <!-- Step 3: Next Crash Ring Screen -->
+    <div id="crashScreen" class="screen hidden">
+      <div class="crash-stage">
+        <div class="crash-label">NEXT CRASH:</div>
+
+        <div class="glow-ring">
+          <div class="mult-val" id="multDisplay">1.89x</div>
+          <div class="mult-sub" id="modeBadge">BALANCED MODE</div>
+        </div>
+
+        <div class="mode-bar">
+          <button class="mode-btn" data-mode="Safe" onclick="selectMode(this)">Safe</button>
+          <button class="mode-btn selected" data-mode="Balanced" onclick="selectMode(this)">Balanced</button>
+          <button class="mode-btn" data-mode="High" onclick="selectMode(this)">High Risk</button>
+        </div>
+
+        <button class="btn-primary" onclick="generateNextMultiplier()">Get next number</button>
+        <button class="btn-secondary" onclick="backToSiteScreen()">Switch Site</button>
+
+        <div class="meta-line">
+          <span>Site: <strong id="activeSiteName">1xBet</strong></span>
+          <span>Round: <strong id="roundCount">#01</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ACCESS_KEY = 'TUSHAR4T7';
+    let selectedSite = '1xBet';
+    let selectedMode = 'Balanced';
+    let roundNum = 1;
+
+    function updateLogs(line2) {
+      document.getElementById('connectLog').innerHTML =
+        `Selected: ${selectedSite}<br/>${line2}`;
+      document.getElementById('headerSiteTag').textContent = selectedSite.toUpperCase();
+      document.getElementById('lockSiteLabel').textContent = selectedSite;
+      document.getElementById('activeSiteName').textContent = selectedSite;
+    }
+
+    function pickPresetSite(cardEl) {
+      document.querySelectorAll('.site-card').forEach(c => c.classList.remove('active'));
+      cardEl.classList.add('active');
+      selectedSite = cardEl.dataset.site;
+      document.getElementById('customSiteInput').value = '';
+      updateLogs('Status: Preset site selected');
+    }
+
+    function applyCustomSite() {
+      const val = document.getElementById('customSiteInput').value.trim();
+      if (!val) {
+        updateLogs('Status: কাস্টম সাইটের নাম খালি রাখা যাবে না');
+        return;
+      }
+      document.querySelectorAll('.site-card').forEach(c => c.classList.remove('active'));
+      selectedSite = val;
+      updateLogs('Status: Custom site saved');
+    }
+
+    function goToPassScreen() {
+      document.getElementById('siteScreen').classList.add('hidden');
+      document.getElementById('passScreen').classList.remove('hidden');
+      document.getElementById('passErr').textContent = '';
+      document.getElementById('passInput').value = '';
+      updateLogs('Status: Awaiting access key');
+    }
+
+    function backToSiteScreen() {
+      document.getElementById('passScreen').classList.add('hidden');
+      document.getElementById('crashScreen').classList.add('hidden');
+      document.getElementById('siteScreen').classList.remove('hidden');
+    }
+
+    function verifyPass() {
+      const entered = document.getElementById('passInput').value.trim();
+      if (entered !== ACCESS_KEY) {
+        document.getElementById('passErr').textContent = 'ভুল পাসওয়ার্ড! (ডেমো কী: TUSHAR4T7)';
+        return;
+      }
+      document.getElementById('passErr').textContent = '';
+      document.getElementById('passScreen').classList.add('hidden');
+      document.getElementById('crashScreen').classList.remove('hidden');
+      generateNextMultiplier();
+    }
+
+    function selectMode(btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedMode = btn.dataset.mode;
+      document.getElementById('modeBadge').textContent = `${selectedMode.toUpperCase()} MODE`;
+      generateNextMultiplier();
+    }
+
+    function generateNextMultiplier() {
+      let min = 1.25, max = 3.40;
+      if (selectedMode === 'Safe') {
+        min = 1.15;
+        max = 1.85;
+      } else if (selectedMode === 'High') {
+        min = 2.40;
+        max = 9.50;
+      }
+      const value = (Math.random() * (max - min) + min).toFixed(2);
+      document.getElementById('multDisplay').textContent = `${value}x`;
+      document.getElementById('roundCount').textContent = `#${String(roundNum).padStart(2, '0')}`;
+      roundNum += 1;
+    }
+  </script>
+</body>
+</html>
