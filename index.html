@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AERO-X • CHOOSE SITE & NEXT CRASH</title>
+  <title>CHOOSE SITE • NEXT CRASH</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -14,12 +14,13 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', sans-serif;
+      font-style: normal;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 50% 0%, #121c3b 0%, #060913 58%, #020307 100%);
+      background: radial-gradient(circle at 50% 0%, #111b38 0%, #060913 58%, #020307 100%);
       color: #f8fafc;
       display: flex;
       align-items: center;
@@ -42,7 +43,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 11px 15px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.75);
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
@@ -54,14 +55,14 @@
       color: #e2e8f0;
     }
 
-    .prem-badge {
+    .status-tag {
       font-family: 'Orbitron', sans-serif;
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 1px;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.45);
       padding: 3px 8px;
       border-radius: 999px;
     }
@@ -87,7 +88,6 @@
       text-align: center;
     }
 
-    /* Reference-Style Single Large Site Showcase Card */
     .showcase-row {
       width: 100%;
       display: flex;
@@ -110,29 +110,27 @@
     }
 
     .featured-site-card {
-      width: 215px;
-      height: 215px;
+      width: 224px;
+      height: 224px;
       border-radius: 20px;
-      background: linear-gradient(155deg, #1d3a8a 0%, #172554 55%, #0f172a 100%);
+      background: linear-gradient(155deg, #1b2f66 0%, #101b3b 55%, #090e1c 100%);
       border: 1.5px solid rgba(147, 197, 253, 0.45);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 16px;
+      gap: 10px;
+      padding: 14px;
       touch-action: pan-y;
     }
 
-    .featured-mark {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 40px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -1px;
-      color: #ffffff;
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    .logo-stage {
+      width: 156px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .featured-name {
@@ -191,7 +189,7 @@
     }
 
     .helper-copy {
-      font-size: 11px;
+      font-size: 11.5px;
       line-height: 1.45;
       color: #94a3b8;
       text-align: center;
@@ -229,7 +227,6 @@
       text-align: center;
     }
 
-    /* Next Crash Ring Stage */
     .next-crash-hd {
       font-family: 'Orbitron', sans-serif;
       font-size: 15px;
@@ -311,11 +308,11 @@
 
   <div class="app-frame">
     <div class="top-strip">
-      <span class="brand-txt" id="topSiteTitle">AERO-X • 1XBET</span>
-      <span class="prem-badge">SIMULATOR</span>
+      <span class="brand-txt" id="topSiteTitle">1XBET</span>
+      <span class="status-tag">READY</span>
     </div>
 
-    <!-- Step 1: Reference-Style Single Card Carousel + Save Mode -->
+    <!-- Step 1: Choose Site -->
     <div id="siteStep" class="view-box">
       <div class="choose-title">CHOOSE SITE</div>
 
@@ -323,7 +320,7 @@
         <button class="arrow-btn" onclick="stepSite(-1)">‹</button>
 
         <div class="featured-site-card" id="featuredCard">
-          <div class="featured-mark" id="featuredMark">1X</div>
+          <div class="logo-stage" id="logoStage"></div>
           <div class="featured-name" id="featuredName">1xBet</div>
         </div>
 
@@ -335,18 +332,17 @@
       <button class="save-mode-btn" onclick="openPassStep()">Save Mode</button>
 
       <div class="custom-drawer">
-        <div class="helper-copy">এই সাইটগুলোতে খেলেন না বা অন্য সাইটে খেলেন? নিচে সাইটের নাম লিখুন:</div>
-        <input type="text" id="customSiteField" class="input-box" placeholder="অন্য সাইটের নাম (যেমন: WinBD, Melbet...)" />
-        <button class="sub-btn" onclick="setCustomSiteCard()">অন্য সাইট কার্ডে সেট করুন</button>
+        <div class="helper-copy">Not playing on these sites? Enter another site name below:</div>
+        <input type="text" id="customSiteField" class="input-box" placeholder="Enter custom site name" />
+        <button class="sub-btn" onclick="setCustomSiteCard()">Set Custom Site</button>
       </div>
     </div>
 
     <!-- Step 2: Password Screen -->
     <div id="passStep" class="view-box hidden">
-      <div class="choose-title">ACCESS KEY</div>
+      <div class="choose-title">ENTER PASSWORD</div>
       <div class="helper-copy">
-        Selected Site: <strong id="passSiteName" style="color:#f8fafc;">1xBet</strong><br/>
-        ডেমো পাসওয়ার্ড: <strong>TUSHAR4T7</strong>
+        Selected Site: <strong id="passSiteName" style="color:#f8fafc;">1xBet</strong>
       </div>
       <input type="password" id="passField" class="input-box" style="text-align:center; letter-spacing:1.5px;" placeholder="Enter Access Key" />
       <div class="err-text" id="passErr"></div>
@@ -354,7 +350,7 @@
       <button class="sub-btn" onclick="backToSiteStep()">Back to Choose Site</button>
     </div>
 
-    <!-- Step 3: Next Crash Ring Screen -->
+    <!-- Step 3: Next Crash Screen -->
     <div id="crashStep" class="view-box hidden">
       <div class="next-crash-hd">NEXT CRASH:</div>
 
@@ -381,11 +377,65 @@
 
   <script>
     const PASS_KEY = 'TUSHAR4T7';
+
     const sites = [
-      { mark: '1X', name: '1xBet' },
-      { mark: 'MEL', name: 'Melbet' },
-      { mark: 'DK', name: 'DKWin' },
-      { mark: 'HG', name: 'HGNice' }
+      {
+        name: '1xBet',
+        svg: `
+          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="14" width="140" height="82" rx="14" fill="#0b3b8c" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="48" y="68" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="38" font-weight="900" fill="#ffffff">1</text>
+            <path d="M72 38 L112 72 M112 38 L72 72" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+            <text x="131" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#38bdf8">BET</text>
+          </svg>`
+      },
+      {
+        name: 'Melbet',
+        svg: `
+          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="14" width="140" height="82" rx="14" fill="#111827" stroke="#eab308" stroke-width="2.5"/>
+            <polygon points="80,22 104,55 80,88 56,55" fill="none" stroke="#eab308" stroke-width="4"/>
+            <text x="80" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="#facc15">MEL</text>
+          </svg>`
+      },
+      {
+        name: 'PKOK',
+        svg: `
+          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="pkokGrad" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="60%" stop-color="#059669"/>
+                <stop offset="100%" stop-color="#064e3b"/>
+              </radialGradient>
+            </defs>
+            <circle cx="80" cy="55" r="44" fill="url(#pkokGrad)" stroke="#6ee7b7" stroke-width="2.5"/>
+            <text x="53" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="17" font-weight="900" fill="#ffffff">PK</text>
+            <text x="85" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="17" font-weight="900" fill="#f59e0b">OK</text>
+            <circle cx="112" cy="56" r="10" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+            <circle cx="112" cy="56" r="3.5" fill="#fbbf24"/>
+          </svg>`
+      },
+      {
+        name: 'DKWIN',
+        svg: `
+          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="52" cy="55" rx="34" ry="18" transform="rotate(-14 52 55)" fill="none" stroke="#eab308" stroke-width="3.5"/>
+            <circle cx="78" cy="67" r="5" fill="#eab308"/>
+            <text x="51" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="22" font-weight="900" fill="#facc15">DK</text>
+            <text x="116" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="19" font-weight="900" letter-spacing="1" fill="#facc15">WIN</text>
+          </svg>`
+      },
+      {
+        name: 'HGNICE',
+        svg: `
+          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="22" width="144" height="66" rx="12" fill="#121316" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="28" cy="36" r="4" fill="#ef4444"/>
+            <path d="M22 45 L34 45 L29 74 L21 74 Z" fill="#ef4444"/>
+            <text x="96" y="66" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="23" font-weight="900" letter-spacing="1.5" fill="#ef4444">HGNICE</text>
+          </svg>`
+      }
     ];
 
     let siteIndex = 0;
@@ -407,11 +457,20 @@
       });
     }
 
+    function buildCustomLogoSvg(label) {
+      const clean = label.toUpperCase().slice(0, 8);
+      return `
+        <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="18" width="136" height="74" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/>
+          <text x="80" y="63" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="#f8fafc">${clean}</text>
+        </svg>`;
+    }
+
     function renderSelectedSite() {
       const current = sites[siteIndex];
-      document.getElementById('featuredMark').textContent = current.mark;
+      document.getElementById('logoStage').innerHTML = current.svg;
       document.getElementById('featuredName').textContent = current.name;
-      document.getElementById('topSiteTitle').textContent = `AERO-X • ${current.name.toUpperCase()}`;
+      document.getElementById('topSiteTitle').textContent = current.name.toUpperCase();
       document.getElementById('passSiteName').textContent = current.name;
       document.getElementById('liveSiteText').textContent = current.name;
       renderDots();
@@ -425,8 +484,10 @@
     function setCustomSiteCard() {
       const raw = document.getElementById('customSiteField').value.trim();
       if (!raw) return;
-      const shortMark = raw.slice(0, 3).toUpperCase();
-      sites.push({ mark: shortMark, name: raw });
+      sites.push({
+        name: raw,
+        svg: buildCustomLogoSvg(raw)
+      });
       siteIndex = sites.length - 1;
       document.getElementById('customSiteField').value = '';
       renderSelectedSite();
@@ -448,7 +509,7 @@
     function unlockCrashView() {
       const entered = document.getElementById('passField').value.trim();
       if (entered !== PASS_KEY) {
-        document.getElementById('passErr').textContent = 'ভুল পাসওয়ার্ড! (Key: TUSHAR4T7)';
+        document.getElementById('passErr').textContent = 'Invalid Access Key';
         return;
       }
       document.getElementById('passErr').textContent = '';
