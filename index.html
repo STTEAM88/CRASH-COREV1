@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AVIATOR • NEXT CRASH UI</title>
+  <title>AERO-X • CHOOSE SITE & NEXT CRASH</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -19,56 +19,42 @@
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 50% 0%, #101935 0%, #060913 58%, #030408 100%);
+      background: radial-gradient(circle at 50% 0%, #121c3b 0%, #060913 58%, #020307 100%);
       color: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .phone-shell {
+    .app-frame {
       width: 100%;
-      max-width: 390px;
-      background: linear-gradient(180deg, #0b1122 0%, #060912 100%);
+      max-width: 380px;
+      background: linear-gradient(180deg, #0b1224 0%, #050811 100%);
       border: 1.5px solid rgba(96, 165, 250, 0.35);
-      border-radius: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(59, 130, 246, 0.16);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 32px rgba(59, 130, 246, 0.16);
       overflow: hidden;
     }
 
-    .top-bar {
+    .top-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 11px 15px;
+      background: rgba(15, 23, 42, 0.72);
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      background: rgba(15, 23, 42, 0.65);
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-    }
-
-    .brand-name {
+    .brand-txt {
       font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: #e2e8f0;
     }
 
-    .pro-pill {
+    .prem-badge {
       font-family: 'Orbitron', sans-serif;
       font-size: 9px;
       font-weight: 800;
@@ -80,154 +66,163 @@
       border-radius: 999px;
     }
 
-    .screen {
+    .view-box {
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      gap: 13px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .sec-heading {
+    .choose-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      color: #f8fafc;
       text-align: center;
-      color: #cbd5e1;
     }
 
-    .site-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .site-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .site-card:hover {
-      transform: translateY(-1px);
-      border-color: rgba(96, 165, 250, 0.55);
-    }
-
-    .site-card.active {
-      border-color: #60a5fa;
-      background: rgba(30, 58, 138, 0.35);
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
-    }
-
-    .site-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+    /* Reference-Style Single Large Site Showcase Card */
+    .showcase-row {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+    }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .featured-site-card {
+      width: 215px;
+      height: 215px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #1d3a8a 0%, #172554 55%, #0f172a 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      touch-action: pan-y;
+    }
+
+    .featured-mark {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 40px;
       font-weight: 900;
+      font-style: italic;
+      letter-spacing: -1px;
       color: #ffffff;
-      text-align: center;
-      line-height: 1.1;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     }
 
-    .b-1x { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
-    .b-mel { background: linear-gradient(135deg, #ca8a04, #1e293b); }
-    .b-dk { background: linear-gradient(135deg, #7c3aed, #2563eb); }
-    .b-hg { background: linear-gradient(135deg, #0d9488, #1e3a8a); }
-
-    .site-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f1f5f9;
+    .featured-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.4px;
     }
 
-    .alt-site-box {
+    .dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .dot-item {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot-item.active {
+      width: 20px;
+      border-radius: 999px;
+      background: #3b82f6;
+    }
+
+    .save-mode-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
+    }
+
+    .custom-drawer {
+      width: 100%;
       background: rgba(15, 23, 42, 0.72);
-      border: 1px dashed rgba(148, 163, 184, 0.35);
-      border-radius: 14px;
-      padding: 11px;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 13px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .alt-note {
-      font-size: 11.5px;
+    .helper-copy {
+      font-size: 11px;
       line-height: 1.45;
       color: #94a3b8;
+      text-align: center;
     }
 
-    .text-in {
+    .input-box {
       width: 100%;
-      background: #060913;
+      background: #050811;
       border: 1.5px solid rgba(96, 165, 250, 0.45);
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 10px 12px;
       color: #f8fafc;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       outline: none;
     }
 
-    .text-in:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
-    }
-
-    .btn-primary {
+    .sub-btn {
       width: 100%;
-      border: none;
-      border-radius: 11px;
-      padding: 11px 14px;
-      background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      border-radius: 11px;
-      padding: 10px 12px;
-      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: rgba(15, 23, 42, 0.92);
       color: #cbd5e1;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .status-log {
-      background: #050811;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: monospace;
-      font-size: 11px;
-      line-height: 1.55;
-      color: #93c5fd;
-    }
-
-    .err-msg {
-      min-height: 16px;
+    .err-text {
+      min-height: 15px;
       font-size: 11.5px;
       font-weight: 700;
       color: #f87171;
@@ -235,15 +230,7 @@
     }
 
     /* Next Crash Ring Stage */
-    .crash-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding-top: 4px;
-    }
-
-    .crash-label {
+    .next-crash-hd {
       font-family: 'Orbitron', sans-serif;
       font-size: 15px;
       font-weight: 900;
@@ -251,17 +238,16 @@
       color: #f8fafc;
     }
 
-    .glow-ring {
-      position: relative;
+    .neon-circle {
       width: 184px;
       height: 184px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(6, 9, 19, 0.95) 72%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(5, 8, 17, 0.96) 72%);
       border: 4px solid #60a5fa;
       box-shadow:
         0 0 24px rgba(96, 165, 250, 0.85),
-        0 0 52px rgba(37, 99, 235, 0.5),
-        inset 0 0 24px rgba(96, 165, 250, 0.45);
+        0 0 50px rgba(37, 99, 235, 0.45),
+        inset 0 0 22px rgba(96, 165, 250, 0.42);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -269,7 +255,7 @@
       gap: 4px;
     }
 
-    .mult-val {
+    .crash-num {
       font-family: 'Orbitron', sans-serif;
       font-size: 32px;
       font-weight: 900;
@@ -277,21 +263,21 @@
       text-shadow: 0 0 18px rgba(147, 197, 253, 0.9);
     }
 
-    .mult-sub {
+    .crash-mode-lbl {
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 1px;
       color: #93c5fd;
     }
 
-    .mode-bar {
+    .mode-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .mode-btn {
+    .mode-chip {
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 9px;
       padding: 7px 6px;
@@ -302,197 +288,209 @@
       cursor: pointer;
     }
 
-    .mode-btn.selected {
+    .mode-chip.active {
       border-color: #60a5fa;
       background: rgba(37, 99, 235, 0.35);
       color: #ffffff;
     }
 
-    .meta-line {
+    .info-footer {
       width: 100%;
       display: flex;
       justify-content: space-between;
       font-size: 11px;
       color: #94a3b8;
-      padding: 0 2px;
     }
 
-    .meta-line strong {
+    .info-footer strong {
       color: #e2e8f0;
     }
   </style>
 </head>
 <body>
 
-  <div class="phone-shell">
-    <div class="top-bar">
-      <div class="brand-left">
-        <span class="brand-dot"></span>
-        <span class="brand-name" id="headerSiteTag">CRASH SUITE</span>
-      </div>
-      <span class="pro-pill">SIMULATOR</span>
+  <div class="app-frame">
+    <div class="top-strip">
+      <span class="brand-txt" id="topSiteTitle">AERO-X • 1XBET</span>
+      <span class="prem-badge">SIMULATOR</span>
     </div>
 
-    <!-- Step 1: Choose Site + Alternative Custom Site Option -->
-    <div id="siteScreen" class="screen">
-      <div class="sec-heading">CHOOSE SITE</div>
+    <!-- Step 1: Reference-Style Single Card Carousel + Save Mode -->
+    <div id="siteStep" class="view-box">
+      <div class="choose-title">CHOOSE SITE</div>
 
-      <div class="site-grid" id="siteGrid">
-        <div class="site-card active" data-site="1xBet" onclick="pickPresetSite(this)">
-          <div class="site-badge b-1x">1X</div>
-          <div class="site-title">1xBet</div>
+      <div class="showcase-row">
+        <button class="arrow-btn" onclick="stepSite(-1)">‹</button>
+
+        <div class="featured-site-card" id="featuredCard">
+          <div class="featured-mark" id="featuredMark">1X</div>
+          <div class="featured-name" id="featuredName">1xBet</div>
         </div>
-        <div class="site-card" data-site="Melbet" onclick="pickPresetSite(this)">
-          <div class="site-badge b-mel">MEL</div>
-          <div class="site-title">Melbet</div>
-        </div>
-        <div class="site-card" data-site="DKWin" onclick="pickPresetSite(this)">
-          <div class="site-badge b-dk">DK</div>
-          <div class="site-title">DKWin</div>
-        </div>
-        <div class="site-card" data-site="HGNice" onclick="pickPresetSite(this)">
-          <div class="site-badge b-hg">HG</div>
-          <div class="site-title">HGNice</div>
-        </div>
+
+        <button class="arrow-btn" onclick="stepSite(1)">›</button>
       </div>
 
-      <div class="alt-site-box">
-        <div class="alt-note">এই সাইটগুলোতে খেলেন না বা অন্য কোনো সাইট ব্যবহার করেন? নিচে নিজের সাইটের নাম লিখে সেট করুন:</div>
-        <input type="text" id="customSiteInput" class="text-in" placeholder="অন্য সাইটের নাম লিখুন (যেমন: WinBD, Babu88...)" />
-        <button class="btn-secondary" onclick="applyCustomSite()">অন্য সাইট সেট করুন</button>
-      </div>
+      <div class="dots-row" id="dotsRow"></div>
 
-      <div class="status-log" id="connectLog">
-        Selected: 1xBet<br/>
-        Status: Ready to initialize mode
-      </div>
+      <button class="save-mode-btn" onclick="openPassStep()">Save Mode</button>
 
-      <button class="btn-primary" onclick="goToPassScreen()">Continue to Access Key</button>
+      <div class="custom-drawer">
+        <div class="helper-copy">এই সাইটগুলোতে খেলেন না বা অন্য সাইটে খেলেন? নিচে সাইটের নাম লিখুন:</div>
+        <input type="text" id="customSiteField" class="input-box" placeholder="অন্য সাইটের নাম (যেমন: WinBD, Melbet...)" />
+        <button class="sub-btn" onclick="setCustomSiteCard()">অন্য সাইট কার্ডে সেট করুন</button>
+      </div>
     </div>
 
-    <!-- Step 2: Password Gate -->
-    <div id="passScreen" class="screen hidden">
-      <div class="sec-heading">ACCESS VERIFICATION</div>
-      <div class="alt-note" style="text-align:center;">
-        Target Site: <strong id="lockSiteLabel" style="color:#e2e8f0;">1xBet</strong><br/>
-        কন্টিনিউ করতে অ্যাক্সেস পাসওয়ার্ড দিন (Demo Key: <strong>TUSHAR4T7</strong>)
+    <!-- Step 2: Password Screen -->
+    <div id="passStep" class="view-box hidden">
+      <div class="choose-title">ACCESS KEY</div>
+      <div class="helper-copy">
+        Selected Site: <strong id="passSiteName" style="color:#f8fafc;">1xBet</strong><br/>
+        ডেমো পাসওয়ার্ড: <strong>TUSHAR4T7</strong>
       </div>
-
-      <input type="password" id="passInput" class="text-in" style="text-align:center; letter-spacing:1.5px;" placeholder="Enter Access Key" />
-      <div class="err-msg" id="passErr"></div>
-
-      <button class="btn-primary" onclick="verifyPass()">Unlock Next Crash View</button>
-      <button class="btn-secondary" onclick="backToSiteScreen()">Change Site</button>
+      <input type="password" id="passField" class="input-box" style="text-align:center; letter-spacing:1.5px;" placeholder="Enter Access Key" />
+      <div class="err-text" id="passErr"></div>
+      <button class="save-mode-btn" onclick="unlockCrashView()">Continue</button>
+      <button class="sub-btn" onclick="backToSiteStep()">Back to Choose Site</button>
     </div>
 
     <!-- Step 3: Next Crash Ring Screen -->
-    <div id="crashScreen" class="screen hidden">
-      <div class="crash-stage">
-        <div class="crash-label">NEXT CRASH:</div>
+    <div id="crashStep" class="view-box hidden">
+      <div class="next-crash-hd">NEXT CRASH:</div>
 
-        <div class="glow-ring">
-          <div class="mult-val" id="multDisplay">1.89x</div>
-          <div class="mult-sub" id="modeBadge">BALANCED MODE</div>
-        </div>
+      <div class="neon-circle">
+        <div class="crash-num" id="crashValue">1.89x</div>
+        <div class="crash-mode-lbl" id="crashModeLabel">BALANCED MODE</div>
+      </div>
 
-        <div class="mode-bar">
-          <button class="mode-btn" data-mode="Safe" onclick="selectMode(this)">Safe</button>
-          <button class="mode-btn selected" data-mode="Balanced" onclick="selectMode(this)">Balanced</button>
-          <button class="mode-btn" data-mode="High" onclick="selectMode(this)">High Risk</button>
-        </div>
+      <div class="mode-grid">
+        <button class="mode-chip" data-mode="Safe" onclick="changeMode(this)">Safe</button>
+        <button class="mode-chip active" data-mode="Balanced" onclick="changeMode(this)">Balanced</button>
+        <button class="mode-chip" data-mode="High" onclick="changeMode(this)">High Risk</button>
+      </div>
 
-        <button class="btn-primary" onclick="generateNextMultiplier()">Get next number</button>
-        <button class="btn-secondary" onclick="backToSiteScreen()">Switch Site</button>
+      <button class="save-mode-btn" onclick="nextCrashNumber()">Get next number</button>
+      <button class="sub-btn" onclick="backToSiteStep()">Change Site</button>
 
-        <div class="meta-line">
-          <span>Site: <strong id="activeSiteName">1xBet</strong></span>
-          <span>Round: <strong id="roundCount">#01</strong></span>
-        </div>
+      <div class="info-footer">
+        <span>Site: <strong id="liveSiteText">1xBet</strong></span>
+        <span>Round: <strong id="liveRoundText">#01</strong></span>
       </div>
     </div>
   </div>
 
   <script>
-    const ACCESS_KEY = 'TUSHAR4T7';
-    let selectedSite = '1xBet';
-    let selectedMode = 'Balanced';
-    let roundNum = 1;
+    const PASS_KEY = 'TUSHAR4T7';
+    const sites = [
+      { mark: '1X', name: '1xBet' },
+      { mark: 'MEL', name: 'Melbet' },
+      { mark: 'DK', name: 'DKWin' },
+      { mark: 'HG', name: 'HGNice' }
+    ];
 
-    function updateLogs(line2) {
-      document.getElementById('connectLog').innerHTML =
-        `Selected: ${selectedSite}<br/>${line2}`;
-      document.getElementById('headerSiteTag').textContent = selectedSite.toUpperCase();
-      document.getElementById('lockSiteLabel').textContent = selectedSite;
-      document.getElementById('activeSiteName').textContent = selectedSite;
+    let siteIndex = 0;
+    let activeMode = 'Balanced';
+    let roundCounter = 1;
+    let touchStartX = 0;
+
+    function renderDots() {
+      const dotsWrap = document.getElementById('dotsRow');
+      dotsWrap.innerHTML = '';
+      sites.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'dot-item' + (idx === siteIndex ? ' active' : '');
+        btn.onclick = () => {
+          siteIndex = idx;
+          renderSelectedSite();
+        };
+        dotsWrap.appendChild(btn);
+      });
     }
 
-    function pickPresetSite(cardEl) {
-      document.querySelectorAll('.site-card').forEach(c => c.classList.remove('active'));
-      cardEl.classList.add('active');
-      selectedSite = cardEl.dataset.site;
-      document.getElementById('customSiteInput').value = '';
-      updateLogs('Status: Preset site selected');
+    function renderSelectedSite() {
+      const current = sites[siteIndex];
+      document.getElementById('featuredMark').textContent = current.mark;
+      document.getElementById('featuredName').textContent = current.name;
+      document.getElementById('topSiteTitle').textContent = `AERO-X • ${current.name.toUpperCase()}`;
+      document.getElementById('passSiteName').textContent = current.name;
+      document.getElementById('liveSiteText').textContent = current.name;
+      renderDots();
     }
 
-    function applyCustomSite() {
-      const val = document.getElementById('customSiteInput').value.trim();
-      if (!val) {
-        updateLogs('Status: কাস্টম সাইটের নাম খালি রাখা যাবে না');
+    function stepSite(delta) {
+      siteIndex = (siteIndex + delta + sites.length) % sites.length;
+      renderSelectedSite();
+    }
+
+    function setCustomSiteCard() {
+      const raw = document.getElementById('customSiteField').value.trim();
+      if (!raw) return;
+      const shortMark = raw.slice(0, 3).toUpperCase();
+      sites.push({ mark: shortMark, name: raw });
+      siteIndex = sites.length - 1;
+      document.getElementById('customSiteField').value = '';
+      renderSelectedSite();
+    }
+
+    function openPassStep() {
+      document.getElementById('siteStep').classList.add('hidden');
+      document.getElementById('passStep').classList.remove('hidden');
+      document.getElementById('passErr').textContent = '';
+      document.getElementById('passField').value = '';
+    }
+
+    function backToSiteStep() {
+      document.getElementById('passStep').classList.add('hidden');
+      document.getElementById('crashStep').classList.add('hidden');
+      document.getElementById('siteStep').classList.remove('hidden');
+    }
+
+    function unlockCrashView() {
+      const entered = document.getElementById('passField').value.trim();
+      if (entered !== PASS_KEY) {
+        document.getElementById('passErr').textContent = 'ভুল পাসওয়ার্ড! (Key: TUSHAR4T7)';
         return;
       }
-      document.querySelectorAll('.site-card').forEach(c => c.classList.remove('active'));
-      selectedSite = val;
-      updateLogs('Status: Custom site saved');
-    }
-
-    function goToPassScreen() {
-      document.getElementById('siteScreen').classList.add('hidden');
-      document.getElementById('passScreen').classList.remove('hidden');
       document.getElementById('passErr').textContent = '';
-      document.getElementById('passInput').value = '';
-      updateLogs('Status: Awaiting access key');
+      document.getElementById('passStep').classList.add('hidden');
+      document.getElementById('crashStep').classList.remove('hidden');
+      nextCrashNumber();
     }
 
-    function backToSiteScreen() {
-      document.getElementById('passScreen').classList.add('hidden');
-      document.getElementById('crashScreen').classList.add('hidden');
-      document.getElementById('siteScreen').classList.remove('hidden');
+    function changeMode(btnEl) {
+      document.querySelectorAll('.mode-chip').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      activeMode = btnEl.dataset.mode;
+      document.getElementById('crashModeLabel').textContent = `${activeMode.toUpperCase()} MODE`;
+      nextCrashNumber();
     }
 
-    function verifyPass() {
-      const entered = document.getElementById('passInput').value.trim();
-      if (entered !== ACCESS_KEY) {
-        document.getElementById('passErr').textContent = 'ভুল পাসওয়ার্ড! (ডেমো কী: TUSHAR4T7)';
-        return;
-      }
-      document.getElementById('passErr').textContent = '';
-      document.getElementById('passScreen').classList.add('hidden');
-      document.getElementById('crashScreen').classList.remove('hidden');
-      generateNextMultiplier();
-    }
-
-    function selectMode(btn) {
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedMode = btn.dataset.mode;
-      document.getElementById('modeBadge').textContent = `${selectedMode.toUpperCase()} MODE`;
-      generateNextMultiplier();
-    }
-
-    function generateNextMultiplier() {
+    function nextCrashNumber() {
       let min = 1.25, max = 3.40;
-      if (selectedMode === 'Safe') {
+      if (activeMode === 'Safe') {
         min = 1.15;
         max = 1.85;
-      } else if (selectedMode === 'High') {
+      } else if (activeMode === 'High') {
         min = 2.40;
         max = 9.50;
       }
-      const value = (Math.random() * (max - min) + min).toFixed(2);
-      document.getElementById('multDisplay').textContent = `${value}x`;
-      document.getElementById('roundCount').textContent = `#${String(roundNum).padStart(2, '0')}`;
-      roundNum += 1;
+      const val = (Math.random() * (max - min) + min).toFixed(2);
+      document.getElementById('crashValue').textContent = `${val}x`;
+      document.getElementById('liveRoundText').textContent = `#${String(roundCounter).padStart(2, '0')}`;
+      roundCounter += 1;
     }
+
+    const cardEl = document.getElementById('featuredCard');
+    cardEl.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    cardEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (diff < -30) stepSite(1);
+      else if (diff > 30) stepSite(-1);
+    });
+
+    renderSelectedSite();
   </script>
 </body>
 </html>
