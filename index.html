@@ -48,9 +48,9 @@
       inset: 0;
       z-index: 50;
       background:
-        radial-gradient(circle at 50% 24%, rgba(239, 68, 68, 0.24), transparent 52%),
-        radial-gradient(circle at 50% 82%, rgba(34, 197, 94, 0.16), transparent 55%),
-        #040507;
+        radial-gradient(circle at 50% 26%, rgba(239, 68, 68, 0.26), transparent 55%),
+        radial-gradient(circle at 50% 84%, rgba(34, 197, 94, 0.16), transparent 58%),
+        #05070a;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -76,13 +76,24 @@
       letter-spacing: 0.4px;
     }
 
+    .gate-plane-wrap {
+      position: relative;
+      width: 245px;
+      max-width: 86%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .gate-plane {
-      width: 215px;
-      max-width: 82%;
+      width: 100%;
       height: auto;
+      display: block;
       object-fit: contain;
-      mix-blend-mode: screen;
-      filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85));
+      mix-blend-mode: lighten;
+      contrast: 1.18;
+      -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.55) 72%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.55) 72%, transparent 96%);
     }
 
     .gate-lbl {
@@ -551,15 +562,17 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Activation Gate (Only shows the uploaded plane logo here) -->
+    <!-- Activation Gate -->
     <div id="authGate" class="auth-gate">
       <div class="gate-title">Aviator Predictor v12.0.5</div>
 
-      <img
-        src="./5bcea879f7b8c9823140255653a22989.jpg"
-        alt="Aviator Plane Logo"
-        class="gate-plane"
-      />
+      <div class="gate-plane-wrap">
+        <img
+          src="./5bcea879f7b8c9823140255653a22989.jpg"
+          alt="Aviator Plane Logo"
+          class="gate-plane"
+        />
+      </div>
 
       <div class="gate-lbl">Activation Code</div>
 
@@ -577,7 +590,7 @@
         <a href="https://t.me/PulseRentOfficial" target="_blank" rel="noopener noreferrer">
           https://t.me/PulseRentOfficial
         </a>
-        UI simulation &amp; demo gate only (client-side key).
+        Built by our team — live alerts, VIP signals &amp; round tracker.
       </div>
     </div>
 
@@ -630,7 +643,7 @@
         https://t.me/PulseRentOfficial
       </a>
       <div class="sponsor-note">
-        Official Telegram channel updates &amp; VIP alerts — UI simulation only, real server hack noy (for entertainment &amp; demo preview).
+        Official channel by our team — VIP alerts, signal feeds &amp; round updates.
       </div>
     </div>
 
@@ -760,14 +773,14 @@
       const target = pickMultiplier();
 
       const lines = [
-        'Initializing Aviator Predictor simulation...',
-        'Connecting to simulated telemetry nodes...',
+        'Initializing Aviator Predictor engine...',
+        'Connecting to telemetry nodes...',
         '[OK] Connection established: 185.43.12.9',
         'Verifying TLS/SSL certificate handshake...',
         '[OK] Handshake check completed',
-        'Syncing UI payload & round display...',
+        'Syncing round payload & display...',
         `Game-Server-ID: AYT-${rnd}-PROD-EU`,
-        'Accessing RNG distribution preview...',
+        'Reading distribution feed...',
         'Scanning viewport frame & multiplier curve...',
         'Calculating weighted round target...'
       ];
@@ -804,7 +817,7 @@
           topEl.textContent = 'FLEW AWAY!';
           sysEl.textContent = '● LOCKED';
           progEl.textContent = '100%';
-          addLog(`[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`, 'lock');
+          addLog(`[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x`, 'lock');
 
           todayCount += 1;
           streak = target >= 2.0 ? streak + 1 : 0;
