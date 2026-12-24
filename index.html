@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CHOOSE SITE • NEXT CRASH</title>
+  <title>AVIATOR PREDICTOR v12.0.5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -20,538 +20,589 @@
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 50% 0%, #111b38 0%, #060913 58%, #020307 100%);
+      background: #050505;
       color: #f8fafc;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 14px;
+      align-items: stretch;
     }
 
-    .app-frame {
+    .app-wrap {
       width: 100%;
-      max-width: 380px;
-      background: linear-gradient(180deg, #0b1224 0%, #050811 100%);
-      border: 1.5px solid rgba(96, 165, 250, 0.35);
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 32px rgba(59, 130, 246, 0.16);
-      overflow: hidden;
-    }
-
-    .top-strip {
+      max-width: 430px;
+      min-height: 100vh;
+      background: #050505;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 15px;
-      background: rgba(15, 23, 42, 0.75);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .brand-txt {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+    .red-topbar {
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #ef4444);
+      color: #ffffff;
+      padding: 13px 16px;
+      text-align: center;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.7px;
-      color: #e2e8f0;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 18px rgba(220, 38, 38, 0.35);
     }
 
-    .status-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #93c5fd;
-      background: rgba(37, 99, 235, 0.2);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .view-box {
-      padding: 16px;
+    .screen {
+      flex: 1;
+      padding: 20px 16px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 13px;
+      justify-content: center;
+      gap: 18px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .choose-title {
+    .title-red {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ef4444;
+      text-align: center;
+      text-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+    }
+
+    .version-txt {
       font-family: 'Orbitron', sans-serif;
       font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 1.8px;
-      color: #f8fafc;
-      text-align: center;
-    }
-
-    .showcase-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .arrow-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e2e8f0;
-      font-size: 16px;
       font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .featured-site-card {
-      width: 224px;
-      height: 224px;
-      border-radius: 20px;
-      background: linear-gradient(155deg, #1b2f66 0%, #101b3b 55%, #090e1c 100%);
-      border: 1.5px solid rgba(147, 197, 253, 0.45);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px;
-      touch-action: pan-y;
-    }
-
-    .logo-stage {
-      width: 156px;
-      height: 112px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .featured-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #f8fafc;
-      letter-spacing: 0.4px;
-    }
-
-    .dots-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .dot-item {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(148, 163, 184, 0.35);
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .dot-item.active {
-      width: 20px;
-      border-radius: 999px;
-      background: #3b82f6;
-    }
-
-    .save-mode-btn {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: linear-gradient(90deg, #2563eb, #3b82f6);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
-    }
-
-    .custom-drawer {
-      width: 100%;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px dashed rgba(148, 163, 184, 0.3);
-      border-radius: 13px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .helper-copy {
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #94a3b8;
-      text-align: center;
-    }
-
-    .input-box {
-      width: 100%;
-      background: #050811;
-      border: 1.5px solid rgba(96, 165, 250, 0.45);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: #f8fafc;
-      font-size: 12.5px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .sub-btn {
-      width: 100%;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      padding: 9px 12px;
-      background: rgba(15, 23, 42, 0.92);
-      color: #cbd5e1;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .err-text {
-      min-height: 15px;
-      font-size: 11.5px;
-      font-weight: 700;
       color: #f87171;
-      text-align: center;
+      letter-spacing: 1px;
     }
 
-    .next-crash-hd {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #f8fafc;
+    @keyframes spinRed {
+      to { transform: rotate(360deg); }
     }
 
-    .neon-circle {
-      width: 184px;
-      height: 184px;
+    .loader-ring {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(5, 8, 17, 0.96) 72%);
-      border: 4px solid #60a5fa;
-      box-shadow:
-        0 0 24px rgba(96, 165, 250, 0.85),
-        0 0 50px rgba(37, 99, 235, 0.45),
-        inset 0 0 22px rgba(96, 165, 250, 0.42);
+      border: 5px solid rgba(239, 68, 68, 0.18);
+      border-top-color: #ef4444;
+      animation: spinRed 0.85s linear infinite;
+    }
+
+    .plane-svg {
+      width: 190px;
+      height: auto;
+      filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.45));
+    }
+
+    .note-box {
+      width: 100%;
+      background: #0d0d0f;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      gap: 10px;
     }
 
-    .crash-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 32px;
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 0 18px rgba(147, 197, 253, 0.9);
+    .note-heading {
+      color: #ef4444;
+      font-weight: 800;
+      font-size: 15px;
     }
 
-    .crash-mode-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #93c5fd;
+    .note-line {
+      color: #f87171;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 600;
     }
 
-    .mode-grid {
+    /* Sites Grid */
+    .sites-screen {
+      justify-content: flex-start;
+      padding-top: 14px;
+      gap: 14px;
+    }
+
+    .site-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
-    .mode-chip {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 9px;
-      padding: 7px 6px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #cbd5e1;
-      font-size: 11px;
+    .site-tile {
+      height: 62px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .site-tile:active {
+      transform: scale(0.97);
+    }
+
+    .t-betway { background: #090a0d; color: #ffffff; font-size: 22px; }
+    .t-lotto { background: #26292e; color: #38bdf8; font-size: 18px; }
+    .t-msport { background: #facc15; color: #111827; font-size: 15px; }
+    .t-pinup { background: #140b0b; color: #ef4444; font-size: 18px; }
+    .t-betking { background: #0c1220; color: #3b82f6; font-size: 19px; }
+    .t-superbet { background: #7f1d1d; color: #ffffff; font-size: 20px; }
+    .t-1win { background: #081226; color: #ffffff; font-size: 22px; }
+    .t-hollywood { background: #4c1d95; color: #facc15; font-size: 14px; }
+    .t-1xbet { background: #071324; color: #38bdf8; font-size: 21px; }
+    .t-sportybet { background: #170606; color: #ef4444; font-size: 17px; }
+    .t-melbet { background: #1f2429; color: #facc15; font-size: 21px; }
+    .t-premier { background: #0f291e; color: #4ade80; font-size: 16px; }
+
+    .footer-tg {
+      margin-top: auto;
+      width: 100%;
+      background: #dc2626;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* White Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .white-modal {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .modal-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-wait {
+      font-size: 15px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    /* Activation Code */
+    .code-box {
+      width: 100%;
+      max-width: 310px;
+      background: #ef4444;
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .key-icon {
+      padding-left: 8px;
+      font-size: 20px;
+      color: #111827;
+      font-weight: 900;
+    }
+
+    .code-input {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 0 12px;
+      outline: none;
+      letter-spacing: 1px;
+    }
+
+    .btn-green {
+      background: #4ade80;
+      color: #052e16;
+      border: none;
+      border-radius: 4px;
+      padding: 13px 26px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(74, 222, 128, 0.28);
+    }
+
+    .err-txt {
+      color: #f87171;
+      font-size: 13px;
       font-weight: 700;
+      min-height: 18px;
+    }
+
+    /* Waiting For Next Round */
+    .radar-card {
+      width: 100%;
+      background: radial-gradient(circle, #1c1917 0%, #09090b 75%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 16px;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .waiting-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #27272a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      transition: width 0.3s ease;
+    }
+
+    /* Start Game Multiplier Page (Red Plane + White/Red/Black Theme) */
+    .game-page {
+      background: linear-gradient(180deg, #ffffff 0%, #fef2f2 48%, #111827 100%);
+      color: #111827;
+      justify-content: space-between;
+    }
+
+    .game-header-bar {
+      width: 100%;
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .mult-panel {
+      width: 100%;
+      background: #ffffff;
+      border: 2.5px solid #dc2626;
+      border-radius: 20px;
+      padding: 24px 16px;
+      box-shadow: 0 18px 40px rgba(185, 28, 28, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mult-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      color: #dc2626;
+      letter-spacing: 1.5px;
+    }
+
+    .mult-big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .mult-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    .game-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-red-solid {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
     }
 
-    .mode-chip.active {
-      border-color: #60a5fa;
-      background: rgba(37, 99, 235, 0.35);
-      color: #ffffff;
-    }
-
-    .info-footer {
+    .btn-dark-outline {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    .info-footer strong {
-      color: #e2e8f0;
+      border: 1.5px solid #dc2626;
+      border-radius: 10px;
+      padding: 11px;
+      background: #ffffff;
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
+  <div class="app-wrap">
 
-  <div class="app-frame">
-    <div class="top-strip">
-      <span class="brand-txt" id="topSiteTitle">1XBET</span>
-      <span class="status-tag">READY</span>
+    <!-- 1. Splash Screen -->
+    <div id="splashScreen" class="screen">
+      <div class="title-red">AVIATOR PREDICTOR</div>
+      <div class="version-txt">v12.0.5</div>
+      <svg class="plane-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 72 L75 66 L132 22 L152 24 L126 67 L195 64 L218 46 L230 48 L218 71 L234 80 L224 88 L195 81 L92 90 L76 108 L62 106 L68 88 L28 84 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+        <line x1="234" y1="55" x2="234" y2="96" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="loader-ring"></div>
     </div>
 
-    <!-- Step 1: Choose Site -->
-    <div id="siteStep" class="view-box">
-      <div class="choose-title">CHOOSE SITE</div>
+    <!-- 2. Note Screen -->
+    <div id="noteScreen" class="screen hidden">
+      <div class="red-topbar" style="width:100%; border-radius:10px;">v12.0.5</div>
+      <svg class="plane-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 72 L75 66 L132 22 L152 24 L126 67 L195 64 L218 46 L230 48 L218 71 L234 80 L224 88 L195 81 L92 90 L76 108 L62 106 L68 88 L28 84 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+        <line x1="234" y1="55" x2="234" y2="96" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="note-box">
+        <div class="note-line" style="color:#f87171; font-weight:700;">This is the Original Aviator Predictor</div>
+        <div class="note-heading">Note</div>
+        <div class="note-line">1. The app works for only 3 weeks</div>
+        <div class="note-line">2. Don't share ••• If you mistakenly share you will face Server Error</div>
+      </div>
+      <div class="loader-ring"></div>
+    </div>
 
-      <div class="showcase-row">
-        <button class="arrow-btn" onclick="stepSite(-1)">‹</button>
+    <!-- 3. Choose Your Betting Site -->
+    <div id="sitesScreen" class="screen sites-screen hidden">
+      <div class="red-topbar" style="width:100%; border-radius:10px;">Choose Your Betting Site</div>
+      <div class="title-red" style="font-size:16px;">Aviator Predictor v12.0.5</div>
 
-        <div class="featured-site-card" id="featuredCard">
-          <div class="logo-stage" id="logoStage"></div>
-          <div class="featured-name" id="featuredName">1xBet</div>
+      <div class="site-grid">
+        <div class="site-tile t-betway" onclick="selectSite('betway')">betway</div>
+        <div class="site-tile t-lotto" onclick="selectSite('lotto star')">lotto ★ star</div>
+        <div class="site-tile t-msport" onclick="selectSite('M.SPORT')">M.SPORT</div>
+        <div class="site-tile t-pinup" onclick="selectSite('Pin-UP.bet')">Pin-UP.bet</div>
+        <div class="site-tile t-betking" onclick="selectSite('BetKing')">BetKing</div>
+        <div class="site-tile t-superbet" onclick="selectSite('super bet')">super ◉ bet</div>
+        <div class="site-tile t-1win" onclick="selectSite('1win')">1win</div>
+        <div class="site-tile t-hollywood" onclick="selectSite('HOLLYWOOD bets')">★ HOLLYWOOD</div>
+        <div class="site-tile t-1xbet" onclick="selectSite('1XBET')">1XBET</div>
+        <div class="site-tile t-sportybet" onclick="selectSite('SportyBet')">SportyBet</div>
+        <div class="site-tile t-melbet" onclick="selectSite('MELBET')">MELBET</div>
+        <div class="site-tile t-premier" onclick="selectSite('PREMIER Bet')">PREMIER Bet</div>
+      </div>
+
+      <svg class="plane-svg" style="width:145px;" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 72 L75 66 L132 22 L152 24 L126 67 L195 64 L218 46 L230 48 L218 71 L234 80 L224 88 L195 81 L92 90 L76 108 L62 106 L68 88 L28 84 Z" fill="#ef4444"/>
+      </svg>
+
+      <div class="footer-tg">Telegram @legit_aviator_predictor</div>
+    </div>
+
+    <!-- 4. Connecting Screen -->
+    <div id="connectingScreen" class="screen hidden">
+      <div class="title-red" style="font-size:18px;">Connecting...</div>
+      <div id="connectingSiteName" style="color:#fca5a5; font-weight:700; font-size:14px;">1XBET</div>
+      <div class="loader-ring"></div>
+    </div>
+
+    <!-- 5. Activation Code Screen -->
+    <div id="activationScreen" class="screen hidden">
+      <div class="title-red">Aviator Predictor v12.0.5</div>
+      <svg class="plane-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 72 L75 66 L132 22 L152 24 L126 67 L195 64 L218 46 L230 48 L218 71 L234 80 L224 88 L195 81 L92 90 L76 108 L62 106 L68 88 L28 84 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+      </svg>
+      <div class="note-heading">Activation Code</div>
+      <div class="code-box">
+        <span class="key-icon">⚿</span>
+        <input id="activationInput" class="code-input" type="password" placeholder="Enter Code" />
+      </div>
+      <div id="activationErr" class="err-txt"></div>
+      <div class="loader-ring" style="width:42px; height:42px;"></div>
+      <button class="btn-green" onclick="submitActivation()">CONTINUE</button>
+    </div>
+
+    <!-- 6. Waiting For Next Round + START GAME -->
+    <div id="waitingScreen" class="screen hidden" style="justify-content:flex-start; padding-top:0;">
+      <div class="red-topbar" style="width:100%; margin-bottom:18px;">Aviator Predictor v12.0.5</div>
+
+      <div class="radar-card">
+        <div class="waiting-txt">WAITING FOR NEXT ROUND</div>
+        <div class="progress-track">
+          <div id="roundBar" class="progress-fill"></div>
         </div>
-
-        <button class="arrow-btn" onclick="stepSite(1)">›</button>
+        <svg class="plane-svg" style="width:155px;" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 72 L75 66 L132 22 L152 24 L126 67 L195 64 L218 46 L230 48 L218 71 L234 80 L224 88 L195 81 L92 90 L76 108 L62 106 L68 88 L28 84 Z" fill="#ef4444"/>
+        </svg>
       </div>
 
-      <div class="dots-row" id="dotsRow"></div>
+      <div class="loader-ring" style="margin:12px 0;"></div>
+      <button class="btn-green" onclick="openGamePage()">START GAME</button>
+      <div class="footer-tg">Telegram @legit_aviator_predictor</div>
+    </div>
 
-      <button class="save-mode-btn" onclick="openPassStep()">Save Mode</button>
+    <!-- 7. Start Game Multiplier Page (White + Red + Black) -->
+    <div id="gameScreen" class="screen game-page hidden">
+      <div class="game-header-bar">
+        <span id="activeSiteBadge">SITE: 1XBET</span>
+        <span id="roundBadge">ROUND #01</span>
+      </div>
 
-      <div class="custom-drawer">
-        <div class="helper-copy">Not playing on these sites? Enter another site name below:</div>
-        <input type="text" id="customSiteField" class="input-box" placeholder="Enter custom site name" />
-        <button class="sub-btn" onclick="setCustomSiteCard()">Set Custom Site</button>
+      <svg class="plane-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 72 L75 66 L132 22 L152 24 L126 67 L195 64 L218 46 L230 48 L218 71 L234 80 L224 88 L195 81 L92 90 L76 108 L62 106 L68 88 L28 84 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+      </svg>
+
+      <div class="mult-panel">
+        <div class="mult-label">NEXT ROUND MULTIPLIER</div>
+        <div id="multValue" class="mult-big">2.14x</div>
+        <div class="mult-sub">UI Simulation • Server RNG is independent</div>
+      </div>
+
+      <div class="game-actions">
+        <button class="btn-red-solid" onclick="nextRoundMultiplier()">NEXT ROUND</button>
+        <button class="btn-dark-outline" onclick="showScreen('sitesScreen')">CHANGE SITE</button>
       </div>
     </div>
 
-    <!-- Step 2: Password Screen -->
-    <div id="passStep" class="view-box hidden">
-      <div class="choose-title">ENTER PASSWORD</div>
-      <div class="helper-copy">
-        Selected Site: <strong id="passSiteName" style="color:#f8fafc;">1xBet</strong>
-      </div>
-      <input type="password" id="passField" class="input-box" style="text-align:center; letter-spacing:1.5px;" placeholder="Enter Access Key" />
-      <div class="err-text" id="passErr"></div>
-      <button class="save-mode-btn" onclick="unlockCrashView()">Continue</button>
-      <button class="sub-btn" onclick="backToSiteStep()">Back to Choose Site</button>
-    </div>
-
-    <!-- Step 3: Next Crash Screen -->
-    <div id="crashStep" class="view-box hidden">
-      <div class="next-crash-hd">NEXT CRASH:</div>
-
-      <div class="neon-circle">
-        <div class="crash-num" id="crashValue">1.89x</div>
-        <div class="crash-mode-lbl" id="crashModeLabel">BALANCED MODE</div>
-      </div>
-
-      <div class="mode-grid">
-        <button class="mode-chip" data-mode="Safe" onclick="changeMode(this)">Safe</button>
-        <button class="mode-chip active" data-mode="Balanced" onclick="changeMode(this)">Balanced</button>
-        <button class="mode-chip" data-mode="High" onclick="changeMode(this)">High Risk</button>
-      </div>
-
-      <button class="save-mode-btn" onclick="nextCrashNumber()">Get next number</button>
-      <button class="sub-btn" onclick="backToSiteStep()">Change Site</button>
-
-      <div class="info-footer">
-        <span>Site: <strong id="liveSiteText">1xBet</strong></span>
-        <span>Round: <strong id="liveRoundText">#01</strong></span>
+    <!-- White "Conneting / Please wait..." Popup -->
+    <div id="connectModal" class="modal-backdrop hidden">
+      <div class="white-modal">
+        <div class="modal-title">Conneting</div>
+        <div class="modal-row">
+          <div class="loader-ring" style="width:36px; height:36px; border-width:4px;"></div>
+          <div class="modal-wait">Please wait...</div>
+        </div>
       </div>
     </div>
+
   </div>
 
   <script>
-    const PASS_KEY = 'TUSHAR4T7';
+    const ACTIVATION_CODE = 'TUSHAR4T7';
+    let selectedSite = '1XBET';
+    let roundNo = 1;
 
-    const sites = [
-      {
-        name: '1xBet',
-        svg: `
-          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="14" width="140" height="82" rx="14" fill="#0b3b8c" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="48" y="68" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="38" font-weight="900" fill="#ffffff">1</text>
-            <path d="M72 38 L112 72 M112 38 L72 72" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
-            <text x="131" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#38bdf8">BET</text>
-          </svg>`
-      },
-      {
-        name: 'Melbet',
-        svg: `
-          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="14" width="140" height="82" rx="14" fill="#111827" stroke="#eab308" stroke-width="2.5"/>
-            <polygon points="80,22 104,55 80,88 56,55" fill="none" stroke="#eab308" stroke-width="4"/>
-            <text x="80" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="#facc15">MEL</text>
-          </svg>`
-      },
-      {
-        name: 'PKOK',
-        svg: `
-          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="pkokGrad" cx="35%" cy="25%" r="75%">
-                <stop offset="0%" stop-color="#34d399"/>
-                <stop offset="60%" stop-color="#059669"/>
-                <stop offset="100%" stop-color="#064e3b"/>
-              </radialGradient>
-            </defs>
-            <circle cx="80" cy="55" r="44" fill="url(#pkokGrad)" stroke="#6ee7b7" stroke-width="2.5"/>
-            <text x="53" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="17" font-weight="900" fill="#ffffff">PK</text>
-            <text x="85" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="17" font-weight="900" fill="#f59e0b">OK</text>
-            <circle cx="112" cy="56" r="10" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-            <circle cx="112" cy="56" r="3.5" fill="#fbbf24"/>
-          </svg>`
-      },
-      {
-        name: 'DKWIN',
-        svg: `
-          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="52" cy="55" rx="34" ry="18" transform="rotate(-14 52 55)" fill="none" stroke="#eab308" stroke-width="3.5"/>
-            <circle cx="78" cy="67" r="5" fill="#eab308"/>
-            <text x="51" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="22" font-weight="900" fill="#facc15">DK</text>
-            <text x="116" y="62" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="19" font-weight="900" letter-spacing="1" fill="#facc15">WIN</text>
-          </svg>`
-      },
-      {
-        name: 'HGNICE',
-        svg: `
-          <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="22" width="144" height="66" rx="12" fill="#121316" stroke="#ef4444" stroke-width="2"/>
-            <circle cx="28" cy="36" r="4" fill="#ef4444"/>
-            <path d="M22 45 L34 45 L29 74 L21 74 Z" fill="#ef4444"/>
-            <text x="96" y="66" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="23" font-weight="900" letter-spacing="1.5" fill="#ef4444">HGNICE</text>
-          </svg>`
-      }
-    ];
-
-    let siteIndex = 0;
-    let activeMode = 'Balanced';
-    let roundCounter = 1;
-    let touchStartX = 0;
-
-    function renderDots() {
-      const dotsWrap = document.getElementById('dotsRow');
-      dotsWrap.innerHTML = '';
-      sites.forEach((_, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'dot-item' + (idx === siteIndex ? ' active' : '');
-        btn.onclick = () => {
-          siteIndex = idx;
-          renderSelectedSite();
-        };
-        dotsWrap.appendChild(btn);
-      });
+    function showScreen(id) {
+      ['splashScreen', 'noteScreen', 'sitesScreen', 'connectingScreen', 'activationScreen', 'waitingScreen', 'gameScreen']
+        .forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
     }
 
-    function buildCustomLogoSvg(label) {
-      const clean = label.toUpperCase().slice(0, 8);
-      return `
-        <svg viewBox="0 0 160 110" width="150" height="105" xmlns="http://www.w3.org/2000/svg">
-          <rect x="12" y="18" width="136" height="74" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/>
-          <text x="80" y="63" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="#f8fafc">${clean}</text>
-        </svg>`;
+    function selectSite(siteName) {
+      selectedSite = siteName;
+      document.getElementById('connectingSiteName').textContent = siteName;
+      document.getElementById('activeSiteBadge').textContent = `SITE: ${siteName.toUpperCase()}`;
+      document.getElementById('connectModal').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('connectModal').classList.add('hidden');
+        showScreen('connectingScreen');
+      }, 900);
+
+      setTimeout(() => {
+        showScreen('activationScreen');
+      }, 2100);
     }
 
-    function renderSelectedSite() {
-      const current = sites[siteIndex];
-      document.getElementById('logoStage').innerHTML = current.svg;
-      document.getElementById('featuredName').textContent = current.name;
-      document.getElementById('topSiteTitle').textContent = current.name.toUpperCase();
-      document.getElementById('passSiteName').textContent = current.name;
-      document.getElementById('liveSiteText').textContent = current.name;
-      renderDots();
-    }
-
-    function stepSite(delta) {
-      siteIndex = (siteIndex + delta + sites.length) % sites.length;
-      renderSelectedSite();
-    }
-
-    function setCustomSiteCard() {
-      const raw = document.getElementById('customSiteField').value.trim();
-      if (!raw) return;
-      sites.push({
-        name: raw,
-        svg: buildCustomLogoSvg(raw)
-      });
-      siteIndex = sites.length - 1;
-      document.getElementById('customSiteField').value = '';
-      renderSelectedSite();
-    }
-
-    function openPassStep() {
-      document.getElementById('siteStep').classList.add('hidden');
-      document.getElementById('passStep').classList.remove('hidden');
-      document.getElementById('passErr').textContent = '';
-      document.getElementById('passField').value = '';
-    }
-
-    function backToSiteStep() {
-      document.getElementById('passStep').classList.add('hidden');
-      document.getElementById('crashStep').classList.add('hidden');
-      document.getElementById('siteStep').classList.remove('hidden');
-    }
-
-    function unlockCrashView() {
-      const entered = document.getElementById('passField').value.trim();
-      if (entered !== PASS_KEY) {
-        document.getElementById('passErr').textContent = 'Invalid Access Key';
+    function submitActivation() {
+      const val = document.getElementById('activationInput').value.trim();
+      const err = document.getElementById('activationErr');
+      if (val !== ACTIVATION_CODE) {
+        err.textContent = 'Invalid Activation Code';
         return;
       }
-      document.getElementById('passErr').textContent = '';
-      document.getElementById('passStep').classList.add('hidden');
-      document.getElementById('crashStep').classList.remove('hidden');
-      nextCrashNumber();
+      err.textContent = '';
+      showScreen('waitingScreen');
+      animateRoundBar();
     }
 
-    function changeMode(btnEl) {
-      document.querySelectorAll('.mode-chip').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      activeMode = btnEl.dataset.mode;
-      document.getElementById('crashModeLabel').textContent = `${activeMode.toUpperCase()} MODE`;
-      nextCrashNumber();
+    function animateRoundBar() {
+      const bar = document.getElementById('roundBar');
+      let pct = 20;
+      const timer = setInterval(() => {
+        pct = pct >= 100 ? 25 : pct + 15;
+        bar.style.width = pct + '%';
+        if (document.getElementById('waitingScreen').classList.contains('hidden')) {
+          clearInterval(timer);
+        }
+      }, 450);
     }
 
-    function nextCrashNumber() {
-      let min = 1.25, max = 3.40;
-      if (activeMode === 'Safe') {
-        min = 1.15;
-        max = 1.85;
-      } else if (activeMode === 'High') {
-        min = 2.40;
-        max = 9.50;
-      }
-      const val = (Math.random() * (max - min) + min).toFixed(2);
-      document.getElementById('crashValue').textContent = `${val}x`;
-      document.getElementById('liveRoundText').textContent = `#${String(roundCounter).padStart(2, '0')}`;
-      roundCounter += 1;
+    function nextRoundMultiplier() {
+      const val = (Math.random() * 4.2 + 1.15).toFixed(2);
+      document.getElementById('multValue').textContent = `${val}x`;
+      document.getElementById('roundBadge').textContent = `ROUND #${String(roundNo).padStart(2, '0')}`;
+      roundNo += 1;
     }
 
-    const cardEl = document.getElementById('featuredCard');
-    cardEl.addEventListener('touchstart', e => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    cardEl.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (diff < -30) stepSite(1);
-      else if (diff > 30) stepSite(-1);
-    });
+    function openGamePage() {
+      nextRoundMultiplier();
+      showScreen('gameScreen');
+    }
 
-    renderSelectedSite();
+    // Initial flow: Splash -> Note -> Choose Your Betting Site
+    setTimeout(() => showScreen('noteScreen'), 1500);
+    setTimeout(() => showScreen('sitesScreen'), 3300);
   </script>
 </body>
 </html>
