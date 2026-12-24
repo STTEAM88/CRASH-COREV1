@@ -77,9 +77,12 @@
     }
 
     .gate-plane {
-      width: 150px;
-      height: 76px;
-      filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.85));
+      width: 215px;
+      max-width: 82%;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85));
     }
 
     .gate-lbl {
@@ -548,14 +551,15 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Activation Gate -->
+    <!-- Activation Gate (Only shows the uploaded plane logo here) -->
     <div id="authGate" class="auth-gate">
       <div class="gate-title">Aviator Predictor v12.0.5</div>
 
-      <svg class="gate-plane" viewBox="0 0 220 110" fill="none">
-        <path d="M22 76 L92 54 L146 22 L162 28 L124 62 L192 58 L204 67 L134 78 L156 96 L138 100 L106 82 L44 92 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M108 58 L84 26 L104 24 L132 52 Z" fill="#dc2626" />
-      </svg>
+      <img
+        src="./5bcea879f7b8c9823140255653a22989.jpg"
+        alt="Aviator Plane Logo"
+        class="gate-plane"
+      />
 
       <div class="gate-lbl">Activation Code</div>
 
