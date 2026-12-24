@@ -6,7 +6,7 @@
   <title>Aviator Predictor v12.0.5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     * {
@@ -20,8 +20,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #ffffff;
-      color: #dc2626;
+      background: #050507;
+      color: #f8fafc;
       overflow: hidden;
     }
 
@@ -30,27 +30,25 @@
       max-width: 420px;
       height: 100dvh;
       margin: 0 auto;
-      background: #ffffff;
+      background: #050507;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid #fee2e2;
-      border-right: 1px solid #fee2e2;
       overflow: hidden;
+      position: relative;
     }
 
-    .topbar {
-      height: 54px;
+    .red-bar {
+      width: 100%;
+      height: 50px;
       flex-shrink: 0;
-      background: #ffffff;
-      border-bottom: 2px solid #dc2626;
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #ef4444);
+      color: #ffffff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      color: #dc2626;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
 
     .screen {
@@ -63,12 +61,21 @@
       justify-content: center;
       gap: 14px;
       overflow-y: auto;
+      background: #050507;
+    }
+
+    .screen.light-stage {
       background: #ffffff;
+      color: #dc2626;
+      justify-content: space-between;
+      padding-top: 18px;
+      padding-bottom: 18px;
     }
 
     .sites-screen {
       justify-content: flex-start;
-      padding-top: 14px;
+      padding-top: 10px;
+      gap: 12px;
     }
 
     .hidden {
@@ -80,181 +87,277 @@
     }
 
     .loader-ring {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 4px solid #fee2e2;
-      border-top-color: #dc2626;
+      border: 5px solid rgba(239, 68, 68, 0.2);
+      border-top-color: #ef4444;
       animation: spinRed 0.85s linear infinite;
+      flex-shrink: 0;
     }
 
-    .splash-logo {
-      width: 248px;
-      height: 156px;
-      border-radius: 16px;
+    .title-red {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ef4444;
+      text-align: center;
+      letter-spacing: 0.6px;
+    }
+
+    .ver-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #f87171;
+    }
+
+    .logo-frame {
+      width: 224px;
+      height: 116px;
+      border-radius: 12px;
       overflow: hidden;
+      background: #0b0b0e;
+      border: 1.5px solid rgba(239, 68, 68, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #dc2626;
-      background: #ffffff;
+      flex-shrink: 0;
     }
 
-    .splash-logo img {
+    .logo-frame.white-frame {
+      background: #ffffff;
+      border: 2px solid #dc2626;
+    }
+
+    .logo-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
     }
 
-    .splash-txt {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #dc2626;
-    }
-
-    .section-title {
+    .note-box {
       width: 100%;
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      color: #dc2626;
-      letter-spacing: 0.8px;
-    }
-
-    .plane-brand {
-      width: 236px;
-      height: 124px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: #ffffff;
+      background: #0e0e12;
+      border: 1px solid rgba(239, 68, 68, 0.35);
       border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid #fecaca;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .plane-brand img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
+    .note-title {
+      color: #ef4444;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .note-line {
+      color: #f87171;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
     }
 
     .site-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .site-card {
-      height: 84px;
-      border-radius: 12px;
+      height: 76px;
+      border-radius: 10px;
       background: #ffffff;
-      border: 1.5px solid #e5e7eb;
+      border: 1.5px solid rgba(239, 68, 68, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 6px 8px;
+      gap: 4px;
+      padding: 6px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .site-card:active {
       transform: scale(0.98);
-      border-color: #dc2626;
+      border-color: #ef4444;
     }
 
     .site-card img {
       max-width: 92%;
-      max-height: 48px;
+      max-height: 44px;
       object-fit: contain;
       display: block;
     }
 
-    .site-name {
+    .site-label {
       font-size: 11px;
       font-weight: 800;
       color: #dc2626;
-      letter-spacing: 0.4px;
+    }
+
+    .footer-red {
+      margin-top: auto;
+      width: 100%;
+      background: #dc2626;
+      color: #ffffff;
+      text-align: center;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Reference White Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .white-modal {
+      width: 100%;
+      max-width: 310px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .modal-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-wait {
+      font-size: 14px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    /* Activation Code */
+    .code-box {
+      width: 100%;
+      max-width: 310px;
+      background: #ef4444;
+      border-radius: 12px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .key-icon {
+      padding-left: 8px;
+      font-size: 19px;
+      color: #111827;
+      font-weight: 900;
     }
 
     .code-input {
-      width: 100%;
-      height: 48px;
-      border: 2px solid #dc2626;
-      border-radius: 10px;
+      flex: 1;
+      height: 44px;
+      border: none;
+      border-radius: 8px;
       background: #ffffff;
-      color: #dc2626;
+      color: #111827;
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      text-align: center;
-      letter-spacing: 1.5px;
+      padding: 0 10px;
       outline: none;
+      letter-spacing: 1px;
     }
 
     .err-txt {
       min-height: 18px;
       font-size: 12.5px;
       font-weight: 800;
-      color: #b91c1c;
+      color: #f87171;
       text-align: center;
     }
 
-    .btn-red {
+    .btn-green {
       width: 100%;
-      height: 48px;
-      flex-shrink: 0;
+      max-width: 280px;
+      height: 46px;
       border: none;
-      border-radius: 10px;
-      background: #dc2626;
-      color: #ffffff;
+      border-radius: 6px;
+      background: #4ade80;
+      color: #052e16;
       font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       cursor: pointer;
-    }
-
-    .btn-red:active {
-      background: #b91c1c;
-    }
-
-    .btn-outline {
-      width: 100%;
-      height: 44px;
       flex-shrink: 0;
-      border: 2px solid #dc2626;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #dc2626;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
-    .game-screen {
-      justify-content: space-between;
-      padding-top: 22px;
-      padding-bottom: 22px;
-    }
-
-    .display-box {
+    /* Waiting Round */
+    .waiting-card {
       width: 100%;
-      height: 176px;
+      background: radial-gradient(circle, #1f1416 0%, #09090c 78%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 14px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .waiting-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #27272a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: #ef4444;
+      transition: width 0.3s ease;
+    }
+
+    /* Signal Screen */
+    .signal-box {
+      width: 100%;
+      height: 170px;
       flex-shrink: 0;
       background: #ffffff;
       border: 2.5px solid #dc2626;
-      border-radius: 18px;
+      border-radius: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -262,23 +365,23 @@
       gap: 8px;
     }
 
-    .disp-label {
+    .sig-lbl {
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 1.6px;
       color: #dc2626;
+      letter-spacing: 1.4px;
     }
 
-    .disp-mult {
+    .sig-val {
       font-family: 'Orbitron', sans-serif;
-      font-size: 52px;
+      font-size: 50px;
       font-weight: 900;
       color: #dc2626;
       line-height: 1;
     }
 
-    .disp-sub {
+    .sig-sub {
       font-size: 12px;
       font-weight: 700;
       color: #ef4444;
@@ -288,65 +391,133 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       flex-shrink: 0;
+    }
+
+    .btn-red {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      width: 100%;
+      height: 42px;
+      border: 2px solid #dc2626;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #dc2626;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <div class="topbar">
-      <span id="topSite">AVIATOR</span>
-      <span id="topStatus">LOADING</span>
-    </div>
 
-    <!-- 1. Splash + Loading -->
+    <!-- 1. Splash -->
     <div id="splashScreen" class="screen">
-      <div class="splash-logo">
-        <img id="splashAviatorImg" alt="Aviator Logo" />
-      </div>
+      <div class="title-red">AVIATOR PREDICTOR</div>
+      <div class="ver-txt">v12.0.5</div>
+      <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
       <div class="loader-ring"></div>
-      <div class="splash-txt">LOADING SYSTEM...</div>
     </div>
 
-    <!-- 2. Choose Betting Site -->
-    <div id="sitesScreen" class="screen sites-screen hidden">
-      <div class="section-title">CHOOSE BETTING SITE</div>
-      <div class="plane-brand">
-        <img id="aviatorImg" alt="Aviator Logo" />
+    <!-- 2. Note -->
+    <div id="noteScreen" class="screen hidden" style="justify-content:flex-start; padding-top:0;">
+      <div class="red-bar">v12.0.5</div>
+      <div style="flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+        <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
+        <div class="note-box">
+          <div class="note-line">This is the Original Aviator Predictor</div>
+          <div class="note-title">Note</div>
+          <div class="note-line">1. The app works for only 3 weeks</div>
+          <div class="note-line">2. Don't share ••• If you mistakenly share you will face Server Error</div>
+        </div>
+        <div class="loader-ring"></div>
       </div>
+    </div>
+
+    <!-- 3. Choose Your Betting Site -->
+    <div id="sitesScreen" class="screen sites-screen hidden" style="padding-top:0;">
+      <div class="red-bar">Choose Your Betting Site</div>
+      <div class="title-red" style="font-size:15px;">Aviator Predictor v12.0.5</div>
       <div class="site-grid" id="siteGrid"></div>
+      <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
+      <div class="footer-red">Telegram @legit_aviator_predictor</div>
     </div>
 
-    <!-- 3. Password / Activation Gate -->
-    <div id="authScreen" class="screen hidden">
-      <div class="section-title" id="authSiteHeading">1XBET</div>
-      <div class="plane-brand">
-        <img id="authAviatorImg" alt="Aviator Logo" />
+    <!-- 4. Connecting Screen -->
+    <div id="connectingScreen" class="screen hidden">
+      <div class="title-red">Connecting...</div>
+      <div id="connectingSite" class="ver-txt">1XBET</div>
+      <div class="loader-ring"></div>
+    </div>
+
+    <!-- 5. Activation Code -->
+    <div id="activationScreen" class="screen hidden">
+      <div class="title-red">Aviator Predictor v12.0.5</div>
+      <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
+      <div class="note-title">Activation Code</div>
+      <div class="code-box">
+        <span class="key-icon">⚿</span>
+        <input id="codeInput" class="code-input" type="password" placeholder="Enter Code" />
       </div>
-      <input id="codeInput" class="code-input" type="password" placeholder="ENTER PASSWORD" />
       <div id="codeErr" class="err-txt"></div>
-      <div class="actions-stack">
-        <button class="btn-red" onclick="verifyCode()">LOGIN</button>
-        <button class="btn-outline" onclick="show('sitesScreen')">CHANGE SITE</button>
+      <div class="loader-ring" style="width:38px; height:38px; border-width:4px;"></div>
+      <button class="btn-green" onclick="submitCode()">CONTINUE</button>
+    </div>
+
+    <!-- 6. Waiting For Next Round + START GAME -->
+    <div id="waitingScreen" class="screen hidden" style="justify-content:flex-start; padding-top:0;">
+      <div class="red-bar">Aviator Predictor v12.0.5</div>
+      <div style="flex:1; width:100%; padding:14px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="waiting-card">
+          <div class="waiting-txt">WAITING FOR NEXT ROUND</div>
+          <div class="progress-track"><div id="roundBar" class="progress-fill"></div></div>
+          <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
+        </div>
+        <div class="loader-ring" style="width:40px; height:40px; border-width:4px;"></div>
+        <button class="btn-green" onclick="openSignalView()">START GAME</button>
+        <div class="footer-red">Telegram @legit_aviator_predictor</div>
       </div>
     </div>
 
-    <!-- 4. Clean Multiplier View -->
-    <div id="gameScreen" class="screen game-screen hidden">
-      <div class="plane-brand">
-        <img id="gameAviatorImg" alt="Aviator Logo" />
-      </div>
-      <div class="display-box">
-        <div class="disp-label">SIGNAL</div>
-        <div class="disp-mult" id="multVal">--.--x</div>
-        <div class="disp-sub" id="statusSub">TAP NEXT NUMBER</div>
+    <!-- 7. Signal / Multiplier Screen -->
+    <div id="signalScreen" class="screen light-stage hidden">
+      <div class="logo-frame white-frame"><img class="js-aviator" alt="Aviator" /></div>
+      <div class="signal-box">
+        <div class="sig-lbl" id="activeSiteLbl">1XBET</div>
+        <div class="sig-val" id="sigVal">--.--x</div>
+        <div class="sig-sub" id="sigSub">TAP NEXT NUMBER</div>
       </div>
       <div class="actions-stack">
         <button class="btn-red" onclick="nextNumber()">NEXT NUMBER</button>
-        <button class="btn-outline" onclick="show('sitesScreen')">CHANGE SITE</button>
+        <button class="btn-outline" onclick="showScreen('sitesScreen')">CHANGE SITE</button>
       </div>
     </div>
+
+    <!-- White Modal Popup -->
+    <div id="connectModal" class="modal-backdrop hidden">
+      <div class="white-modal">
+        <div class="modal-title">Conneting</div>
+        <div class="modal-row">
+          <div class="loader-ring" style="width:34px; height:34px; border-width:4px;"></div>
+          <div class="modal-wait">Please wait...</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -371,63 +542,86 @@
       { label: 'HGNICE', img: FILES.hgnice }
     ];
 
-    function setAviatorLogos() {
-      ['splashAviatorImg', 'aviatorImg', 'authAviatorImg', 'gameAviatorImg'].forEach(id => {
-        document.getElementById(id).src = FILES.aviator;
-      });
+    function showScreen(id) {
+      [
+        'splashScreen', 'noteScreen', 'sitesScreen',
+        'connectingScreen', 'activationScreen', 'waitingScreen', 'signalScreen'
+      ].forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
     }
 
-    function buildSiteGrid() {
+    function initAssets() {
+      document.querySelectorAll('.js-aviator').forEach(img => {
+        img.src = FILES.aviator;
+      });
       const grid = document.getElementById('siteGrid');
       grid.innerHTML = '';
       SITES.forEach(s => {
         const card = document.createElement('div');
         card.className = 'site-card';
-        card.onclick = () => pickSite(s.label);
+        card.onclick = () => selectSite(s.label);
 
         const img = document.createElement('img');
         img.src = s.img;
         img.alt = s.label;
 
-        const name = document.createElement('span');
-        name.className = 'site-name';
-        name.textContent = s.label;
+        const lbl = document.createElement('span');
+        lbl.className = 'site-label';
+        lbl.textContent = s.label;
 
         card.appendChild(img);
-        card.appendChild(name);
+        card.appendChild(lbl);
         grid.appendChild(card);
       });
     }
 
-    function show(id) {
-      ['splashScreen', 'sitesScreen', 'authScreen', 'gameScreen'].forEach(s => {
-        document.getElementById(s).classList.add('hidden');
-      });
-      document.getElementById(id).classList.remove('hidden');
+    function selectSite(siteName) {
+      document.getElementById('connectingSite').textContent = siteName.toUpperCase();
+      document.getElementById('activeSiteLbl').textContent = siteName.toUpperCase();
+      document.getElementById('connectModal').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('connectModal').classList.add('hidden');
+        showScreen('connectingScreen');
+      }, 900);
+
+      setTimeout(() => {
+        document.getElementById('codeInput').value = '';
+        document.getElementById('codeErr').textContent = '';
+        showScreen('activationScreen');
+      }, 2000);
     }
 
-    function pickSite(site) {
-      document.getElementById('topSite').textContent = site.toUpperCase();
-      document.getElementById('topStatus').textContent = 'LOCKED';
-      document.getElementById('authSiteHeading').textContent = site.toUpperCase();
-      document.getElementById('codeInput').value = '';
-      document.getElementById('codeErr').textContent = '';
-      show('authScreen');
-    }
-
-    function verifyCode() {
+    function submitCode() {
       const val = document.getElementById('codeInput').value.trim();
       if (val !== PASS_CODE) {
-        document.getElementById('codeErr').textContent = 'INVALID PASSWORD';
+        document.getElementById('codeErr').textContent = 'Invalid Activation Code';
         return;
       }
-      document.getElementById('topStatus').textContent = 'READY';
-      document.getElementById('multVal').textContent = '--.--x';
-      document.getElementById('statusSub').textContent = 'TAP NEXT NUMBER';
-      show('gameScreen');
+      document.getElementById('codeErr').textContent = '';
+      showScreen('waitingScreen');
+      runBar();
     }
 
-    function generateBalancedMultiplier() {
+    function runBar() {
+      const bar = document.getElementById('roundBar');
+      let p = 20;
+      const t = setInterval(() => {
+        p = p >= 100 ? 25 : p + 15;
+        bar.style.width = p + '%';
+        if (document.getElementById('waitingScreen').classList.contains('hidden')) {
+          clearInterval(t);
+        }
+      }, 450);
+    }
+
+    function openSignalView() {
+      document.getElementById('sigVal').textContent = '--.--x';
+      document.getElementById('sigSub').textContent = 'TAP NEXT NUMBER';
+      showScreen('signalScreen');
+    }
+
+    function generateWeightedMultiplier() {
       const r = Math.random();
       if (r < 0.16) return (1.00 + Math.random() * 0.25).toFixed(2);
       if (r < 0.48) return (1.26 + Math.random() * 1.24).toFixed(2);
@@ -438,18 +632,14 @@
     }
 
     function nextNumber() {
-      const val = generateBalancedMultiplier();
-      document.getElementById('multVal').textContent = `${val}x`;
-      document.getElementById('statusSub').textContent = 'SIMULATED OUTPUT';
+      const val = generateWeightedMultiplier();
+      document.getElementById('sigVal').textContent = `${val}x`;
+      document.getElementById('sigSub').textContent = 'SIMULATED OUTPUT';
     }
 
-    setAviatorLogos();
-    buildSiteGrid();
-
-    setTimeout(() => {
-      document.getElementById('topStatus').textContent = 'SELECT SITE';
-      show('sitesScreen');
-    }, 2200);
+    initAssets();
+    setTimeout(() => showScreen('noteScreen'), 1500);
+    setTimeout(() => showScreen('sitesScreen'), 3300);
   </script>
 </body>
 </html>
