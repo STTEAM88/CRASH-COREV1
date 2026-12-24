@@ -32,10 +32,10 @@
       height: 100dvh;
       margin: 0 auto;
       background: #05070a;
-      padding: 7px 8px;
+      padding: 6px 7px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       overflow: hidden;
     }
 
@@ -48,12 +48,12 @@
       transition: opacity 0.15s ease;
       background: repeating-linear-gradient(
         0deg,
-        rgba(34, 197, 94, 0.08) 0px,
-        rgba(34, 197, 94, 0.08) 1px,
+        rgba(74, 222, 128, 0.1) 0px,
+        rgba(74, 222, 128, 0.1) 1px,
         transparent 1px,
         transparent 4px
       );
-      box-shadow: inset 0 0 38px rgba(34, 197, 94, 0.55);
+      box-shadow: inset 0 0 46px rgba(34, 197, 94, 0.75);
     }
 
     .scan-overlay.active { opacity: 1; }
@@ -62,10 +62,10 @@
       position: absolute;
       left: 0;
       right: 0;
-      height: 3px;
+      height: 4px;
       background: linear-gradient(90deg, transparent, #4ade80, #ffffff, #4ade80, transparent);
-      box-shadow: 0 0 18px #22c55e;
-      animation: sweepBeam 0.6s linear infinite;
+      box-shadow: 0 0 20px #22c55e, 0 0 36px #4ade80;
+      animation: sweepBeam 0.55s linear infinite;
     }
 
     @keyframes sweepBeam {
@@ -74,7 +74,7 @@
     }
 
     .top-bar {
-      height: 38px;
+      height: 36px;
       flex-shrink: 0;
       background: #14171c;
       border-radius: 6px;
@@ -88,8 +88,9 @@
       font-family: Georgia, serif;
       font-style: italic;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 19px;
       color: #ef4444;
+      text-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
     }
 
     .vip-pill {
@@ -100,17 +101,18 @@
       font-weight: 900;
       padding: 3px 8px;
       border-radius: 4px;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
     }
 
     .hist-strip {
-      height: 18px;
+      height: 17px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 800;
       overflow: hidden;
     }
@@ -121,32 +123,32 @@
     .h-d { color: #fbbf24; }
 
     .status-row {
-      height: 16px;
+      height: 15px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 4px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.8px;
+      font-size: 8.6px;
       font-weight: 800;
     }
 
-    .st-ok  { color: #22c55e; }
+    .st-ok  { color: #22c55e; text-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
     .st-rnd { color: #94a3b8; }
-    .st-rdy { color: #4ade80; }
+    .st-rdy { color: #4ade80; text-shadow: 0 0 8px rgba(74, 222, 128, 0.7); }
 
     .stage-box {
       position: relative;
-      height: 124px;
+      height: 118px;
       flex-shrink: 0;
       border-radius: 10px;
       background:
-        radial-gradient(circle at 20% 90%, rgba(220, 38, 38, 0.55), transparent 58%),
+        radial-gradient(circle at 20% 90%, rgba(220, 38, 38, 0.58), transparent 58%),
         repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.03) 0deg 10deg, transparent 10deg 20deg),
         #06070a;
       border: 2px solid #0284c7;
-      box-shadow: 0 0 12px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 0 14px rgba(2, 132, 199, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -166,7 +168,7 @@
       position: relative;
       z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #f8fafc;
       letter-spacing: 0.8px;
@@ -176,10 +178,10 @@
       position: relative;
       z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       color: #f97316;
-      text-shadow: 0 0 14px rgba(249, 115, 22, 0.8);
+      text-shadow: 0 0 16px rgba(249, 115, 22, 0.95);
       line-height: 1.05;
     }
 
@@ -187,7 +189,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      margin-top: 4px;
+      margin-top: 3px;
       padding: 0 10px;
       display: flex;
       align-items: center;
@@ -207,41 +209,45 @@
       opacity: 0.35;
     }
 
-    .lock-badge.on { opacity: 1; }
+    .lock-badge.on {
+      opacity: 1;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+    }
 
     .pills-row {
-      height: 19px;
+      height: 18px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 6px;
-      font-size: 9.5px;
+      font-size: 9.2px;
       font-weight: 800;
       color: #e2e8f0;
     }
 
     .action-row {
-      height: 50px;
+      height: 46px;
       flex-shrink: 0;
-      padding: 2px 4px;
+      padding: 1px 3px;
       display: grid;
-      grid-template-columns: 0.92fr 1.25fr;
-      gap: 10px;
+      grid-template-columns: 0.9fr 1.28fr;
+      gap: 9px;
       align-items: center;
     }
 
     .meta-col {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .date-txt {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #4ade80;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
     }
 
     .mode-switch {
@@ -250,27 +256,32 @@
       border: none;
       color: #f59e0b;
       font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       cursor: pointer;
       text-align: left;
     }
 
+    @keyframes neonPulse {
+      0%, 100% { box-shadow: 0 0 12px #22c55e, 0 0 24px rgba(74, 222, 128, 0.6); }
+      50%      { box-shadow: 0 0 22px #4ade80, 0 0 38px rgba(34, 197, 94, 0.95); }
+    }
+
     .btn-get {
-      height: 44px;
-      border: none;
+      height: 42px;
+      border: 1px solid #bbf7d0;
       border-radius: 8px;
-      background: #22c55e;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
       color: #052e16;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.55);
+      animation: neonPulse 1.3s ease-in-out infinite;
       cursor: pointer;
     }
 
-    .btn-get:disabled { opacity: 0.7; cursor: not-allowed; }
+    .btn-get:disabled { opacity: 0.7; animation: none; cursor: not-allowed; }
 
     .vip-strip {
       flex-shrink: 0;
@@ -280,21 +291,23 @@
       gap: 1px;
     }
 
-    .vip-link {
+    .sponsor-link {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.2px;
       font-weight: 900;
-      color: #22c55e;
+      color: #4ade80;
+      text-decoration: none;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
     }
 
     .vip-sub {
-      font-size: 9px;
+      font-size: 8.8px;
       font-weight: 800;
       color: #cbd5e1;
     }
 
     .vip-ticker {
-      font-size: 9.2px;
+      font-size: 8.8px;
       font-weight: 800;
       color: #4ade80;
       white-space: nowrap;
@@ -304,35 +317,51 @@
 
     .srv-pill {
       width: 118px;
-      margin: 2px auto 0;
-      height: 22px;
+      margin: 1px auto 0;
+      height: 20px;
       flex-shrink: 0;
       background: #cbd5e1;
       color: #0f172a;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    @keyframes codeGlow {
+      0%, 100% { text-shadow: 0 0 6px rgba(74, 222, 128, 0.65); }
+      50%      { text-shadow: 0 0 14px rgba(134, 239, 172, 1); }
+    }
+
     .term-box {
       flex: 1;
       min-height: 0;
-      background: #061209;
-      border: 2px solid #475569;
+      background: #041208;
+      border: 2px solid #22c55e;
+      box-shadow: inset 0 0 24px rgba(34, 197, 94, 0.35), 0 0 12px rgba(34, 197, 94, 0.25);
       border-radius: 10px;
-      padding: 8px 10px;
-      overflow-y: auto;
+      padding: 6px 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.6px;
-      line-height: 1.42;
+      font-size: 9.6px;
+      line-height: 1.24;
       color: #4ade80;
+      animation: codeGlow 1.6s ease-in-out infinite;
     }
 
-    .term-box .ok   { color: #86efac; }
-    .term-box .lock { color: #fde047; font-weight: 700; }
+    .term-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .term-line.ok   { color: #86efac; }
+    .term-line.lock { color: #fde047; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -359,8 +388,8 @@
     </div>
 
     <div class="stage-box">
-      <svg class="stage-curve" viewBox="0 0 400 124" preserveAspectRatio="none">
-        <path id="curveLine" d="M 0 124 L 0 124" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+      <svg class="stage-curve" viewBox="0 0 400 118" preserveAspectRatio="none">
+        <path id="curveLine" d="M 0 118 L 0 118" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
       </svg>
       <div class="stage-top-lbl" id="stageTop">FLEW AWAY!</div>
       <div class="stage-mult" id="stageMult">10.77x</div>
@@ -371,8 +400,8 @@
     </div>
 
     <div class="pills-row">
-      <span id="todayPill">✓ 36 TODAY</span>
-      <span id="streakPill">🔥 0 STREAK</span>
+      <span id="todayPill">✓ 40 TODAY</span>
+      <span id="streakPill">🔥 4 STREAK</span>
       <span>SIGNAL ● LIVE</span>
     </div>
 
@@ -385,38 +414,68 @@
     </div>
 
     <div class="vip-strip">
-      <div class="vip-link">www.vip-predictor.local</div>
-      <div class="vip-sub">★ JOIN 8,210 ACTIVE VIP MEMBERS ★</div>
+      <a class="sponsor-link" href="https://t.me/PulseRentOfficial" target="_blank" rel="noopener noreferrer">
+        https://t.me/PulseRentOfficial
+      </a>
+      <div class="vip-sub">★ SPONSORED BY PULSERENT OFFICIAL ★</div>
       <div class="vip-ticker" id="vipTicker">#847 • Mia R. +$1,230 • Ranka S. +$562 • Priya S. +$257</div>
     </div>
 
     <div class="srv-pill">Active Servers</div>
 
-    <div class="term-box" id="termBody">
-      <div>Initializing Aviator Predictor simulation...</div>
-      <div>Connecting to simulated telemetry nodes...</div>
-      <div class="ok">[OK] Connection established: 185.43.12.9</div>
-      <div class="ok">Verifying TLS/SSL certificate handshake...</div>
-      <div class="ok">[OK] Handshake check completed</div>
-      <div>Syncing UI payload &amp; round display...</div>
-      <div>Game-Server-ID: AYT-8472-PROD-EU</div>
-      <div>Accessing RNG distribution preview...</div>
-    </div>
+    <div class="term-box" id="termBody"></div>
   </div>
 
   <script>
     const MODES = ['READY', 'SAFE', 'SPIKE'];
     let modeIdx = 0;
     let running = false;
-    let todayCount = 36;
-    let streak = 0;
-    const history = ['10.77', '5.72', '3.40'];
+    let todayCount = 40;
+    let streak = 4;
+    const history = ['8.97', '92.09', '2.81', '11.06', '10.77'];
+
+    const BASE_LINES = [
+      'Initializing Aviator Predictor simulation...',
+      'Connecting to simulated telemetry nodes...',
+      '[OK] Connection established: 185.43.12.9',
+      'Verifying TLS/SSL certificate handshake...',
+      '[OK] Handshake check completed',
+      'Syncing UI payload & round display...',
+      'Game-Server-ID: AYT-4265-PROD-EU',
+      'Accessing RNG distribution preview...',
+      'Scanning viewport frame & multiplier curve...',
+      'Calculating weighted round target...',
+      'Checking sponsor channel telemetry link...',
+      '[OK] PulseRentOfficial relay synced',
+      'Verifying frame delta & timing lock...',
+      'Streaming live visual signal buffers...',
+      'Preparing final multiplier readout...'
+    ];
 
     (function setDate() {
       const d = new Date();
       document.getElementById('dateTxt').textContent =
         `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     })();
+
+    function renderTerminal(lines, lockedText = '') {
+      const body = document.getElementById('termBody');
+      const totalRows = 16;
+      const slice = lines.slice(-totalRows);
+      const padded = [...slice];
+      while (padded.length < totalRows) {
+        padded.push(BASE_LINES[padded.length % BASE_LINES.length]);
+      }
+      if (lockedText) {
+        padded[padded.length - 1] = lockedText;
+      }
+      body.innerHTML = padded.map(txt => {
+        const isLock = txt.startsWith('[LOCKED]');
+        const isOk = txt.startsWith('[OK]');
+        const cls = isLock ? 'term-line lock' : (isOk ? 'term-line ok' : 'term-line');
+        return `<div class="${cls}">${txt}</div>`;
+      }).join('');
+    }
 
     function cycleMode() {
       if (running) return;
@@ -440,15 +499,6 @@
       return +(80.0 + Math.random() * 320.0).toFixed(2);
     }
 
-    function addLog(text, cls = '') {
-      const body = document.getElementById('termBody');
-      const div = document.createElement('div');
-      if (cls) div.className = cls;
-      div.textContent = text;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
-    }
-
     function runSampleScan() {
       if (running) return;
       running = true;
@@ -461,7 +511,6 @@
       const lockEl = document.getElementById('lockBadge');
       const curve = document.getElementById('curveLine');
       const sysEl = document.getElementById('sysLabel');
-      const body = document.getElementById('termBody');
 
       btn.disabled = true;
       overlay.classList.add('active');
@@ -474,28 +523,15 @@
       codeEl.textContent = `RND #${rnd}`;
 
       const target = pickMultiplier();
-      body.innerHTML = '';
-
-      const lines = [
-        'Initializing Aviator Predictor simulation...',
-        'Connecting to simulated telemetry nodes...',
-        '[OK] Connection established: 185.43.12.9',
-        'Verifying TLS/SSL certificate handshake...',
-        '[OK] Handshake check completed',
-        'Syncing UI payload & round display...',
-        `Game-Server-ID: AYT-${rnd}-PROD-EU`,
-        'Accessing RNG distribution preview...',
-        'Scanning viewport frame & multiplier curve...',
-        'Calculating weighted round target...'
-      ];
-
+      const activeLines = [];
       let i = 0;
+
       const logTimer = setInterval(() => {
         if (!running) { clearInterval(logTimer); return; }
-        const txt = lines[i % lines.length];
-        addLog(txt, txt.startsWith('[OK]') ? 'ok' : '');
+        activeLines.push(BASE_LINES[i % BASE_LINES.length]);
         i += 1;
-      }, 300);
+        renderTerminal(activeLines);
+      }, 220);
 
       const totalTicks = 52;
       let tick = 0;
@@ -507,8 +543,8 @@
         multEl.textContent = tick < totalTicks ? `${cur}x` : `${target.toFixed(2)}x`;
 
         const x = Math.min(400, p * 388);
-        const y = Math.max(16, 124 - p * 102);
-        curve.setAttribute('d', `M 0 124 Q ${x * 0.55} 118 ${x} ${y}`);
+        const y = Math.max(16, 118 - p * 98);
+        curve.setAttribute('d', `M 0 118 Q ${x * 0.55} 112 ${x} ${y}`);
 
         if (tick >= totalTicks) {
           clearInterval(climbTimer);
@@ -519,7 +555,7 @@
           topEl.textContent = 'FLEW AWAY!';
           sysEl.textContent = '● LOCKED';
           lockEl.classList.add('on');
-          addLog(`[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`, 'lock');
+          renderTerminal(activeLines, `[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`);
 
           todayCount += 1;
           streak = target >= 2.0 ? streak + 1 : 0;
@@ -537,6 +573,8 @@
         }
       }, 65);
     }
+
+    renderTerminal(BASE_LINES);
   </script>
 </body>
 </html>
