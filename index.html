@@ -25,7 +25,6 @@
       overflow: hidden;
     }
 
-    /* Fixed, stable container so layout never gets thin or wide */
     .app-shell {
       width: 100%;
       max-width: 420px;
@@ -48,11 +47,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
-      color: #dc2626;
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      color: #dc2626;
     }
 
     .screen {
@@ -87,14 +85,16 @@
       letter-spacing: 0.8px;
     }
 
-    /* Real Logo Image Slot (Put aviator-logo.png in same folder) */
     .plane-brand {
-      width: 220px;
-      height: 112px;
+      width: 224px;
+      height: 118px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     .plane-brand img {
@@ -104,7 +104,6 @@
       display: block;
     }
 
-    /* Betting Site Logo Grid */
     .site-grid {
       width: 100%;
       display: grid;
@@ -113,54 +112,37 @@
     }
 
     .site-card {
-      height: 60px;
+      height: 76px;
+      border-radius: 12px;
       background: #ffffff;
-      border: 1.5px solid #dc2626;
-      border-radius: 10px;
+      border: 1.5px solid #e5e7eb;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 6px 10px;
+      gap: 4px;
+      padding: 6px 8px;
       cursor: pointer;
-      color: #dc2626;
-      font-weight: 900;
-      font-size: 13px;
-      transition: background 0.12s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .site-card:active {
-      background: #fef2f2;
+      transform: scale(0.98);
+      border-color: #dc2626;
     }
 
-    .site-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      border: 1.5px solid #dc2626;
-      background: #fff5f5;
+    .site-card img {
+      max-width: 92%;
+      max-height: 42px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .site-name {
+      font-size: 11px;
+      font-weight: 800;
       color: #dc2626;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .site-label {
-      color: #dc2626;
-      font-weight: 900;
-      font-size: 13.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Activation Screen */
-    .input-wrap {
-      width: 100%;
+      letter-spacing: 0.4px;
     }
 
     .code-input {
@@ -178,10 +160,6 @@
       outline: none;
     }
 
-    .code-input::placeholder {
-      color: #f87171;
-    }
-
     .err-txt {
       min-height: 18px;
       font-size: 12.5px;
@@ -190,7 +168,6 @@
       text-align: center;
     }
 
-    /* Buttons */
     .btn-red {
       width: 100%;
       height: 48px;
@@ -206,10 +183,6 @@
       cursor: pointer;
     }
 
-    .btn-red:active {
-      background: #b91c1c;
-    }
-
     .btn-outline {
       width: 100%;
       height: 44px;
@@ -221,75 +194,49 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.6px;
       cursor: pointer;
     }
 
-    /* Fixed Game Display Card (never resizes) */
     .game-screen {
       justify-content: space-between;
-      padding-top: 18px;
-      padding-bottom: 18px;
+      padding-top: 22px;
+      padding-bottom: 22px;
     }
 
     .display-box {
       width: 100%;
-      height: 148px;
+      height: 168px;
       flex-shrink: 0;
       background: #ffffff;
-      border: 2px solid #dc2626;
-      border-radius: 16px;
+      border: 2.5px solid #dc2626;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .disp-label {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.6px;
       color: #dc2626;
     }
 
     .disp-mult {
       font-family: 'Orbitron', sans-serif;
-      font-size: 46px;
+      font-size: 50px;
       font-weight: 900;
       color: #dc2626;
       line-height: 1;
     }
 
     .disp-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #ef4444;
-    }
-
-    /* Fixed-height history bar so it never pushes layout */
-    .hist-bar {
-      width: 100%;
-      height: 36px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      overflow: hidden;
-    }
-
-    .h-chip {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 8px;
-      border-radius: 6px;
-      border: 1.5px solid #dc2626;
-      color: #dc2626;
-      background: #ffffff;
-      white-space: nowrap;
     }
 
     .actions-stack {
@@ -303,94 +250,100 @@
 </head>
 <body>
   <div class="app-shell">
-
     <div class="topbar">
       <span id="topSite">AVIATOR v12.0.5</span>
       <span id="topRound">READY</span>
     </div>
 
-    <!-- 1. Choose Betting Site (White BG + Red Logo Cards) -->
     <div id="sitesScreen" class="screen sites-screen">
       <div class="section-title">CHOOSE BETTING SITE</div>
-
       <div class="plane-brand">
-        <img src="aviator-logo.png" alt="Aviator" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg style="display:none; width:190px;" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M36 62 L114 48 L196 14 L210 20 L166 50 L224 46 L242 26 L252 30 L244 52 L264 58 L256 66 L220 64 L138 74 L104 92 L90 88 L106 72 L52 72 Z" fill="#dc2626"/>
-          <text x="140" y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="38" fill="#dc2626">Aviator</text>
-        </svg>
+        <img id="aviatorImg" alt="Aviator Logo" />
       </div>
-
-      <div class="site-grid">
-        <div class="site-card" onclick="pickSite('1XBET')"><span class="site-icon">1X</span><span class="site-label">1XBET</span></div>
-        <div class="site-card" onclick="pickSite('MELBET')"><span class="site-icon">MB</span><span class="site-label">MELBET</span></div>
-        <div class="site-card" onclick="pickSite('betway')"><span class="site-icon">BW</span><span class="site-label">betway</span></div>
-        <div class="site-card" onclick="pickSite('1win')"><span class="site-icon">1W</span><span class="site-label">1win</span></div>
-        <div class="site-card" onclick="pickSite('Pin-UP')"><span class="site-icon">PU</span><span class="site-label">Pin-UP.bet</span></div>
-        <div class="site-card" onclick="pickSite('BetKing')"><span class="site-icon">BK</span><span class="site-label">BetKing</span></div>
-        <div class="site-card" onclick="pickSite('super bet')"><span class="site-icon">SB</span><span class="site-label">super bet</span></div>
-        <div class="site-card" onclick="pickSite('SportyBet')"><span class="site-icon">SP</span><span class="site-label">SportyBet</span></div>
-        <div class="site-card" onclick="pickSite('lotto star')"><span class="site-icon">LS</span><span class="site-label">lotto star</span></div>
-        <div class="site-card" onclick="pickSite('M.SPORT')"><span class="site-icon">MS</span><span class="site-label">M.SPORT</span></div>
-        <div class="site-card" onclick="pickSite('HOLLYWOOD')"><span class="site-icon">HW</span><span class="site-label">HOLLYWOOD</span></div>
-        <div class="site-card" onclick="pickSite('PREMIER Bet')"><span class="site-icon">PB</span><span class="site-label">PREMIER Bet</span></div>
-      </div>
+      <div class="site-grid" id="siteGrid"></div>
     </div>
 
-    <!-- 2. Activation Key Screen -->
     <div id="authScreen" class="screen hidden">
       <div class="section-title" id="authSiteHeading">1XBET</div>
-
       <div class="plane-brand">
-        <img src="aviator-logo.png" alt="Aviator" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg style="display:none; width:190px;" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M36 62 L114 48 L196 14 L210 20 L166 50 L224 46 L242 26 L252 30 L244 52 L264 58 L256 66 L220 64 L138 74 L104 92 L90 88 L106 72 L52 72 Z" fill="#dc2626"/>
-          <text x="140" y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="38" fill="#dc2626">Aviator</text>
-        </svg>
+        <img id="authAviatorImg" alt="Aviator Logo" />
       </div>
-
-      <div class="input-wrap">
-        <input id="codeInput" class="code-input" type="password" placeholder="ENTER ACTIVATION CODE" />
-      </div>
+      <input id="codeInput" class="code-input" type="password" placeholder="ENTER ACTIVATION CODE" />
       <div id="codeErr" class="err-txt"></div>
-
       <div class="actions-stack">
         <button class="btn-red" onclick="verifyCode()">CONTINUE</button>
         <button class="btn-outline" onclick="show('sitesScreen')">CHANGE SITE</button>
       </div>
     </div>
 
-    <!-- 3. Next Number Screen (Starts blank --.--x, only updates on NEXT NUMBER click) -->
     <div id="gameScreen" class="screen game-screen hidden">
       <div class="plane-brand">
-        <img src="aviator-logo.png" alt="Aviator" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg style="display:none; width:210px;" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M36 62 L114 48 L196 14 L210 20 L166 50 L224 46 L242 26 L252 30 L244 52 L264 58 L256 66 L220 64 L138 74 L104 92 L90 88 L106 72 L52 72 Z" fill="#dc2626"/>
-          <text x="140" y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="38" fill="#dc2626">Aviator</text>
-        </svg>
+        <img id="gameAviatorImg" alt="Aviator Logo" />
       </div>
-
       <div class="display-box">
         <div class="disp-label">NEXT ROUND</div>
         <div class="disp-mult" id="multVal">--.--x</div>
         <div class="disp-sub" id="statusSub">TAP NEXT NUMBER</div>
       </div>
-
-      <div class="hist-bar" id="histBar"></div>
-
       <div class="actions-stack">
         <button class="btn-red" onclick="nextNumber()">NEXT NUMBER</button>
         <button class="btn-outline" onclick="show('sitesScreen')">CHANGE SITE</button>
       </div>
     </div>
-
   </div>
 
   <script>
     const PASS_CODE = 'TUSHAR4T7';
-    let selectedSite = '1XBET';
     let roundNo = 0;
-    const history = [];
+
+    // Update these filenames to match each uploaded .jpg in CRASH-COREV1/
+    const FILES = {
+      aviator: '85092e36302014dac2140125ca9e706f.jpg',
+      hgnice: '0517616826b175c7b0c8d30a5795b96b.jpg',
+      dkwin: '076b0ebb293fb5695b2676e500bbf8f1.jpg',
+      sportybet: '2762ffe338c108b46c37a0080732e914.jpg',
+      onewin: 'a3ff90c0b217b69f4d019835f2d67c8a.jpg',
+      melbet: 'a9748b8a1e00e52e030d088ff20205e3.jpg',
+      onexbet: 'c6fcf1e125406e1bc3f1a459ce44aad4.jpg'
+    };
+
+    const SITES = [
+      { label: '1XBET', img: FILES.onexbet },
+      { label: 'MELBET', img: FILES.melbet },
+      { label: '1win', img: FILES.onewin },
+      { label: 'SportyBet', img: FILES.sportybet },
+      { label: 'DKWIN', img: FILES.dkwin },
+      { label: 'HGNICE', img: FILES.hgnice }
+    ];
+
+    function setAviatorLogos() {
+      ['aviatorImg', 'authAviatorImg', 'gameAviatorImg'].forEach(id => {
+        const el = document.getElementById(id);
+        el.src = FILES.aviator;
+      });
+    }
+
+    function buildSiteGrid() {
+      const grid = document.getElementById('siteGrid');
+      grid.innerHTML = '';
+      SITES.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'site-card';
+        card.onclick = () => pickSite(s.label);
+
+        const img = document.createElement('img');
+        img.src = s.img;
+        img.alt = s.label;
+
+        const name = document.createElement('span');
+        name.className = 'site-name';
+        name.textContent = s.label;
+
+        card.appendChild(img);
+        card.appendChild(name);
+        grid.appendChild(card);
+      });
+    }
 
     function show(id) {
       ['sitesScreen', 'authScreen', 'gameScreen'].forEach(s => {
@@ -400,7 +353,6 @@
     }
 
     function pickSite(site) {
-      selectedSite = site;
       document.getElementById('topSite').textContent = site.toUpperCase();
       document.getElementById('topRound').textContent = 'LOCKED';
       document.getElementById('authSiteHeading').textContent = site.toUpperCase();
@@ -415,39 +367,33 @@
         document.getElementById('codeErr').textContent = 'INVALID CODE';
         return;
       }
-      // Reset to waiting state so no number is shown before user taps NEXT NUMBER
       roundNo = 0;
-      history.length = 0;
       document.getElementById('topRound').textContent = 'WAITING';
       document.getElementById('multVal').textContent = '--.--x';
       document.getElementById('statusSub').textContent = 'TAP NEXT NUMBER';
-      document.getElementById('histBar').innerHTML = '';
       show('gameScreen');
     }
 
-    function generateSimulatedMultiplier() {
+    function generateBalancedMultiplier() {
       const r = Math.random();
-      if (r < 0.14) return (1.00 + Math.random() * 0.15).toFixed(2);
-      if (r < 0.72) return (1.16 + Math.random() * 2.40).toFixed(2);
-      if (r < 0.94) return (3.56 + Math.random() * 18.0).toFixed(2);
-      if (r < 0.992) return (22.0 + Math.random() * 180.0).toFixed(2);
-      return (250.0 + Math.random() * 1250.0).toFixed(2);
+      if (r < 0.16) return (1.00 + Math.random() * 0.25).toFixed(2);
+      if (r < 0.48) return (1.26 + Math.random() * 1.24).toFixed(2);
+      if (r < 0.78) return (2.51 + Math.random() * 2.49).toFixed(2);
+      if (r < 0.94) return (5.01 + Math.random() * 19.99).toFixed(2);
+      if (r < 0.992) return (25.0 + Math.random() * 125.0).toFixed(2);
+      return (150.0 + Math.random() * 850.0).toFixed(2);
     }
 
     function nextNumber() {
       roundNo += 1;
-      const val = generateSimulatedMultiplier();
+      const val = generateBalancedMultiplier();
       document.getElementById('topRound').textContent = `ROUND #${String(roundNo).padStart(2, '0')}`;
       document.getElementById('multVal').textContent = `${val}x`;
       document.getElementById('statusSub').textContent = 'SIMULATED OUTPUT';
-
-      history.unshift(`${val}x`);
-      if (history.length > 5) history.pop();
-
-      document.getElementById('histBar').innerHTML = history
-        .map(v => `<span class="h-chip">${v}</span>`)
-        .join('');
     }
+
+    setAviatorLogos();
+    buildSiteGrid();
   </script>
 </body>
 </html>
