@@ -340,4 +340,237 @@
     /* Compact full-width Active Servers box (no empty right gap) */
     .term-box {
       width: 100%;
-      height: 
+      height: 142px;
+      flex-shrink: 0;
+      background: #041208;
+      border: 2px solid #22c55e;
+      box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.3);
+      border-radius: 10px;
+      padding: 7px 9px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.38;
+      color: #4ade80;
+      text-shadow: 0 0 7px rgba(74, 222, 128, 0.7);
+    }
+
+    .term-line {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .term-line.ok   { color: #86efac; }
+    .term-line.lock { color: #fde047; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div id="scanOverlay" class="scan-overlay">
+      <div class="scan-beam"></div>
+    </div>
+
+    <div class="top-bar">
+      <span class="brand-italic">Aviator</span>
+      <span class="vip-pill">VIP v12.0.5</span>
+    </div>
+
+    <div class="hist-strip" id="histStrip">
+      <span class="h-a">3.40x</span>
+      <span class="h-b">5.72x</span>
+      <span class="h-d">10.77x</span>
+    </div>
+
+    <div class="status-row">
+      <span class="st-ok">▮▮▮▮ CONNECTED</span>
+      <span class="st-rnd" id="rndLabel">RND #9261</span>
+      <span class="st-rdy" id="sysLabel">● SYSTEM READY</span>
+    </div>
+
+    <div class="stage-box">
+      <svg class="stage-curve" viewBox="0 0 400 126" preserveAspectRatio="none">
+        <path id="curveLine" d="M 0 126 L 0 126" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <div class="stage-top-lbl" id="stageTop">FLEW AWAY!</div>
+      <div class="stage-mult" id="stageMult">10.77x</div>
+      <div class="stage-footer">
+        <span class="rnd-code" id="stageCode">RND #9261</span>
+        <span class="lock-badge on" id="lockBadge">RESULT LOCKED</span>
+      </div>
+    </div>
+
+    <div class="pills-row">
+      <span id="todayPill">✓ 43 TODAY</span>
+      <span id="streakPill">🔥 7 STREAK</span>
+      <span>SIGNAL ● LIVE</span>
+    </div>
+
+    <div class="action-row">
+      <div class="meta-col">
+        <span class="date-txt" id="dateTxt">24/12/2026</span>
+        <button class="mode-switch" id="modeSwitch" onclick="cycleMode()">STATUS: READY</button>
+      </div>
+      <button class="btn-get" id="getBtn" onclick="runSampleScan()">GET PREDICTION</button>
+    </div>
+
+    <div class="vip-strip">
+      <a class="sponsor-link" href="https://t.me/PulseRentOfficial" target="_blank" rel="noopener noreferrer">
+        https://t.me/PulseRentOfficial
+      </a>
+      <div class="vip-sub">★ SPONSORED BY PULSERENT OFFICIAL ★</div>
+      <div class="vip-ticker" id="vipTicker">#847 • Mia R. +$1,230 • Ranka S. +$562 • Priya S. +$257</div>
+    </div>
+
+    <div class="srv-pill-wrap">
+      <div class="srv-pill">Active Servers</div>
+      <span class="srv-pct" id="srvPct">0%</span>
+    </div>
+
+    <div class="term-box" id="termBody">
+      <div class="term-line ok">Press GET PREDICTION to run live scan (0% → 100%)...</div>
+    </div>
+  </div>
+
+  <script>
+    const MODES = ['READY', 'SAFE', 'SPIKE'];
+    let modeIdx = 0;
+    let running = false;
+    let todayCount = 43;
+    let streak = 7;
+    const history = ['10.21', '3.45', '5.24', '8.97', '92.09'];
+
+    const SCAN_STEPS = [
+      'Initializing Aviator Predictor simulation...',
+      'Connecting to simulated telemetry nodes...',
+      '[OK] Connection established: 185.43.12.9',
+      'Verifying TLS/SSL certificate handshake...',
+      '[OK] Handshake check completed',
+      'Syncing UI payload & round display...',
+      'Checking sponsor relay: PulseRentOfficial',
+      'Scanning viewport frame & multiplier curve...',
+      'Calculating weighted probability target...',
+      'Finalizing round readout lock...'
+    ];
+
+    (function setDate() {
+      const d = new Date();
+      document.getElementById('dateTxt').textContent =
+        `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    })();
+
+    function cycleMode() {
+      if (running) return;
+      modeIdx = (modeIdx + 1) % MODES.length;
+      document.getElementById('modeSwitch').textContent = `STATUS: ${MODES[modeIdx]}`;
+    }
+
+    function pickMultiplier() {
+      const mode = MODES[modeIdx];
+      const r = Math.random();
+      if (mode === 'SAFE') return +(1.15 + Math.random() * 2.85).toFixed(2);
+      if (mode === 'SPIKE') {
+        if (r < 0.55) return +(3.00 + Math.random() * 14.0).toFixed(2);
+        if (r < 0.92) return +(18.0 + Math.random() * 95.0).toFixed(2);
+        return +(120.0 + Math.random() * 300.0).toFixed(2);
+      }
+      if (r < 0.16) return +(1.05 + Math.random() * 0.25).toFixed(2);
+      if (r < 0.55) return +(1.30 + Math.random() * 2.40).toFixed(2);
+      if (r < 0.85) return +(3.80 + Math.random() * 11.0).toFixed(2);
+      if (r < 0.97) return +(16.0 + Math.random() * 45.0).toFixed(2);
+      return +(80.0 + Math.random() * 320.0).toFixed(2);
+    }
+
+    function pushLog(text, cls = '') {
+      const body = document.getElementById('termBody');
+      const div = document.createElement('div');
+      div.className = `term-line ${cls}`.trim();
+      div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function runSampleScan() {
+      if (running) return;
+      running = true;
+
+      const overlay = document.getElementById('scanOverlay');
+      const btn = document.getElementById('getBtn');
+      const multEl = document.getElementById('stageMult');
+      const topEl = document.getElementById('stageTop');
+      const codeEl = document.getElementById('stageCode');
+      const lockEl = document.getElementById('lockBadge');
+      const curve = document.getElementById('curveLine');
+      const sysEl = document.getElementById('sysLabel');
+      const pctEl = document.getElementById('srvPct');
+      const body = document.getElementById('termBody');
+
+      btn.disabled = true;
+      overlay.classList.add('active');
+      lockEl.classList.remove('on');
+      topEl.textContent = 'SCANNING...';
+      sysEl.textContent = '● SCANNING';
+      pctEl.textContent = '0%';
+      body.innerHTML = '';
+
+      const rnd = Math.floor(1000 + Math.random() * 8999);
+      document.getElementById('rndLabel').textContent = `RND #${rnd}`;
+      codeEl.textContent = `RND #${rnd}`;
+
+      const target = pickMultiplier();
+      let lineIdx = 0;
+
+      const logTimer = setInterval(() => {
+        if (!running) { clearInterval(logTimer); return; }
+        const txt = SCAN_STEPS[lineIdx % SCAN_STEPS.length];
+        pushLog(txt, txt.startsWith('[OK]') ? 'ok' : '');
+        lineIdx += 1;
+      }, 280);
+
+      const totalTicks = 56;
+      let tick = 0;
+
+      const climbTimer = setInterval(() => {
+        tick += 1;
+        const p = tick / totalTicks;
+        pctEl.textContent = `${Math.min(100, Math.round(p * 100))}%`;
+
+        const cur = (1.00 + (target - 1.00) * Math.pow(p, 1.6)).toFixed(2);
+        multEl.textContent = tick < totalTicks ? `${cur}x` : `${target.toFixed(2)}x`;
+
+        const x = Math.min(400, p * 388);
+        const y = Math.max(16, 126 - p * 104);
+        curve.setAttribute('d', `M 0 126 Q ${x * 0.55} 120 ${x} ${y}`);
+
+        if (tick >= totalTicks) {
+          clearInterval(climbTimer);
+          clearInterval(logTimer);
+          running = false;
+          overlay.classList.remove('active');
+
+          topEl.textContent = 'FLEW AWAY!';
+          sysEl.textContent = '● LOCKED';
+          lockEl.classList.add('on');
+          pctEl.textContent = '100%';
+          pushLog(`[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`, 'lock');
+
+          todayCount += 1;
+          streak = target >= 2.0 ? streak + 1 : 0;
+          document.getElementById('todayPill').textContent = `✓ ${todayCount} TODAY`;
+          document.getElementById('streakPill').textContent = `🔥 ${streak} STREAK`;
+
+          history.unshift(target.toFixed(2));
+          if (history.length > 5) history.pop();
+          const classes = ['h-a', 'h-b', 'h-c', 'h-d', 'h-a'];
+          document.getElementById('histStrip').innerHTML = history
+            .map((v, idx) => `<span class="${classes[idx] || 'h-a'}">${v}x</span>`)
+            .join('');
+
+          btn.disabled = false;
+        }
+      }, 65);
+    }
+  </script>
+</body>
+</html>
