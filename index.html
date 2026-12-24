@@ -32,11 +32,11 @@
       height: 100dvh;
       margin: 0 auto;
       background: #05070a;
-      padding: 8px 8px 12px;
+      padding: 6px 7px 7px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      overflow-y: auto;
+      gap: 4px;
+      overflow: hidden;
     }
 
     .scan-overlay {
@@ -74,7 +74,7 @@
     }
 
     .top-bar {
-      height: 38px;
+      height: 36px;
       flex-shrink: 0;
       background: #14171c;
       border-radius: 6px;
@@ -88,7 +88,7 @@
       font-family: Georgia, serif;
       font-style: italic;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 19px;
       color: #ef4444;
       text-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
     }
@@ -104,14 +104,14 @@
     }
 
     .hist-strip {
-      height: 18px;
+      height: 17px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 800;
       overflow: hidden;
     }
@@ -122,14 +122,14 @@
     .h-d { color: #fbbf24; }
 
     .status-row {
-      height: 16px;
+      height: 15px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 4px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.8px;
+      font-size: 8.6px;
       font-weight: 800;
     }
 
@@ -139,7 +139,7 @@
 
     .stage-box {
       position: relative;
-      height: 126px;
+      height: 118px;
       flex-shrink: 0;
       border-radius: 10px;
       background:
@@ -166,7 +166,7 @@
       position: relative;
       z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #f8fafc;
       letter-spacing: 0.8px;
@@ -176,7 +176,7 @@
       position: relative;
       z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       color: #f97316;
       text-shadow: 0 0 16px rgba(249, 115, 22, 0.95);
@@ -187,7 +187,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      margin-top: 4px;
+      margin-top: 3px;
       padding: 0 10px;
       display: flex;
       align-items: center;
@@ -210,19 +210,19 @@
     .lock-badge.on { opacity: 1; }
 
     .pills-row {
-      height: 19px;
+      height: 18px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 6px;
-      font-size: 9.5px;
+      font-size: 9.2px;
       font-weight: 800;
       color: #e2e8f0;
     }
 
     .action-row {
-      height: 48px;
+      height: 46px;
       flex-shrink: 0;
       padding: 1px 3px;
       display: grid;
@@ -262,7 +262,7 @@
     }
 
     .btn-get {
-      height: 44px;
+      height: 42px;
       border: 1px solid #bbf7d0;
       border-radius: 8px;
       background: linear-gradient(180deg, #4ade80, #16a34a);
@@ -319,7 +319,7 @@
 
     .srv-pill {
       width: 118px;
-      height: 21px;
+      height: 20px;
       background: #cbd5e1;
       color: #0f172a;
       border-radius: 999px;
@@ -337,20 +337,23 @@
       color: #4ade80;
     }
 
-    /* Compact full-width Active Servers box (no empty right gap) */
+    /* Full remaining height terminal (no blank bottom gap) */
     .term-box {
+      flex: 1;
+      min-height: 0;
       width: 100%;
-      height: 142px;
-      flex-shrink: 0;
       background: #041208;
       border: 2px solid #22c55e;
-      box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.3);
+      box-shadow: inset 0 0 22px rgba(34, 197, 94, 0.32);
       border-radius: 10px;
       padding: 7px 9px;
-      overflow-y: auto;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
-      line-height: 1.38;
+      line-height: 1.25;
       color: #4ade80;
       text-shadow: 0 0 7px rgba(74, 222, 128, 0.7);
     }
@@ -378,32 +381,33 @@
     </div>
 
     <div class="hist-strip" id="histStrip">
-      <span class="h-a">3.40x</span>
-      <span class="h-b">5.72x</span>
-      <span class="h-d">10.77x</span>
+      <span class="h-a">28.01x</span>
+      <span class="h-b">8.26x</span>
+      <span class="h-c">9.20x</span>
+      <span class="h-d">10.21x</span>
     </div>
 
     <div class="status-row">
       <span class="st-ok">▮▮▮▮ CONNECTED</span>
-      <span class="st-rnd" id="rndLabel">RND #9261</span>
+      <span class="st-rnd" id="rndLabel">RND #5931</span>
       <span class="st-rdy" id="sysLabel">● SYSTEM READY</span>
     </div>
 
     <div class="stage-box">
-      <svg class="stage-curve" viewBox="0 0 400 126" preserveAspectRatio="none">
-        <path id="curveLine" d="M 0 126 L 0 126" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+      <svg class="stage-curve" viewBox="0 0 400 118" preserveAspectRatio="none">
+        <path id="curveLine" d="M 0 118 L 0 118" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
       </svg>
       <div class="stage-top-lbl" id="stageTop">FLEW AWAY!</div>
-      <div class="stage-mult" id="stageMult">10.77x</div>
+      <div class="stage-mult" id="stageMult">28.01x</div>
       <div class="stage-footer">
-        <span class="rnd-code" id="stageCode">RND #9261</span>
+        <span class="rnd-code" id="stageCode">RND #5931</span>
         <span class="lock-badge on" id="lockBadge">RESULT LOCKED</span>
       </div>
     </div>
 
     <div class="pills-row">
-      <span id="todayPill">✓ 43 TODAY</span>
-      <span id="streakPill">🔥 7 STREAK</span>
+      <span id="todayPill">✓ 47 TODAY</span>
+      <span id="streakPill">🔥 3 STREAK</span>
       <span>SIGNAL ● LIVE</span>
     </div>
 
@@ -429,7 +433,7 @@
     </div>
 
     <div class="term-box" id="termBody">
-      <div class="term-line ok">Press GET PREDICTION to run live scan (0% → 100%)...</div>
+      <div class="term-line ok">Press GET PREDICTION to fill full terminal scan (0% → 100%)...</div>
     </div>
   </div>
 
@@ -437,9 +441,9 @@
     const MODES = ['READY', 'SAFE', 'SPIKE'];
     let modeIdx = 0;
     let running = false;
-    let todayCount = 43;
-    let streak = 7;
-    const history = ['10.21', '3.45', '5.24', '8.97', '92.09'];
+    let todayCount = 47;
+    let streak = 3;
+    const history = ['28.01', '8.26', '9.20', '1.08', '10.21'];
 
     const SCAN_STEPS = [
       'Initializing Aviator Predictor simulation...',
@@ -451,6 +455,8 @@
       'Checking sponsor relay: PulseRentOfficial',
       'Scanning viewport frame & multiplier curve...',
       'Calculating weighted probability target...',
+      'Verifying signal buffer checksum...',
+      'Auditing frame pacing & lock window...',
       'Finalizing round readout lock...'
     ];
 
@@ -482,13 +488,20 @@
       return +(80.0 + Math.random() * 320.0).toFixed(2);
     }
 
-    function pushLog(text, cls = '') {
+    function fillTerminal(lines, lockedText = '') {
       const body = document.getElementById('termBody');
-      const div = document.createElement('div');
-      div.className = `term-line ${cls}`.trim();
-      div.textContent = text;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
+      const rowCount = Math.max(12, Math.floor((body.clientHeight - 14) / 14.5));
+      const out = [];
+      for (let i = 0; i < rowCount; i++) {
+        const idx = (lines.length - rowCount + i);
+        const txt = idx >= 0 ? lines[idx % lines.length] : SCAN_STEPS[i % SCAN_STEPS.length];
+        out.push(txt);
+      }
+      if (lockedText) out[out.length - 1] = lockedText;
+      body.innerHTML = out.map(txt => {
+        const cls = txt.startsWith('[LOCKED]') ? 'term-line lock' : (txt.startsWith('[OK]') ? 'term-line ok' : 'term-line');
+        return `<div class="${cls}">${txt}</div>`;
+      }).join('');
     }
 
     function runSampleScan() {
@@ -504,7 +517,6 @@
       const curve = document.getElementById('curveLine');
       const sysEl = document.getElementById('sysLabel');
       const pctEl = document.getElementById('srvPct');
-      const body = document.getElementById('termBody');
 
       btn.disabled = true;
       overlay.classList.add('active');
@@ -512,21 +524,21 @@
       topEl.textContent = 'SCANNING...';
       sysEl.textContent = '● SCANNING';
       pctEl.textContent = '0%';
-      body.innerHTML = '';
 
       const rnd = Math.floor(1000 + Math.random() * 8999);
       document.getElementById('rndLabel').textContent = `RND #${rnd}`;
       codeEl.textContent = `RND #${rnd}`;
 
       const target = pickMultiplier();
+      const activeLines = [];
       let lineIdx = 0;
 
       const logTimer = setInterval(() => {
         if (!running) { clearInterval(logTimer); return; }
-        const txt = SCAN_STEPS[lineIdx % SCAN_STEPS.length];
-        pushLog(txt, txt.startsWith('[OK]') ? 'ok' : '');
+        activeLines.push(SCAN_STEPS[lineIdx % SCAN_STEPS.length]);
         lineIdx += 1;
-      }, 280);
+        fillTerminal(activeLines);
+      }, 220);
 
       const totalTicks = 56;
       let tick = 0;
@@ -540,8 +552,8 @@
         multEl.textContent = tick < totalTicks ? `${cur}x` : `${target.toFixed(2)}x`;
 
         const x = Math.min(400, p * 388);
-        const y = Math.max(16, 126 - p * 104);
-        curve.setAttribute('d', `M 0 126 Q ${x * 0.55} 120 ${x} ${y}`);
+        const y = Math.max(16, 118 - p * 98);
+        curve.setAttribute('d', `M 0 118 Q ${x * 0.55} 112 ${x} ${y}`);
 
         if (tick >= totalTicks) {
           clearInterval(climbTimer);
@@ -553,7 +565,7 @@
           sysEl.textContent = '● LOCKED';
           lockEl.classList.add('on');
           pctEl.textContent = '100%';
-          pushLog(`[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`, 'lock');
+          fillTerminal(activeLines, `[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`);
 
           todayCount += 1;
           streak = target >= 2.0 ? streak + 1 : 0;
