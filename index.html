@@ -42,7 +42,6 @@
       box-shadow: inset 0 0 32px rgba(34, 197, 94, 0.2);
     }
 
-    /* Stronger scan overlay across the frame */
     .scan-overlay {
       position: absolute;
       inset: 0;
@@ -210,59 +209,23 @@
       position: relative;
       z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 900;
       color: #ffffff;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+      letter-spacing: 1.2px;
+      margin-bottom: 6px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
     }
 
     .stage-mult {
       position: relative;
       z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 48px;
+      font-size: 52px;
       font-weight: 900;
       color: #fb923c;
       text-shadow: 0 0 22px rgba(251, 146, 60, 1), 0 0 40px rgba(239, 68, 68, 0.8);
       line-height: 1;
-    }
-
-    .stage-footer {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      margin-top: 10px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9.2px;
-      font-weight: 800;
-    }
-
-    .rnd-code {
-      color: #dcfce7;
-      background: rgba(6, 18, 10, 0.85);
-      border: 1px solid rgba(74, 222, 128, 0.65);
-      padding: 3px 8px;
-      border-radius: 5px;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
-    }
-
-    .lock-badge {
-      background: #f59e0b;
-      color: #090b0e;
-      padding: 3px 8px;
-      border-radius: 5px;
-      opacity: 0.35;
-    }
-
-    .lock-badge.on {
-      opacity: 1;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.95);
     }
 
     .pills-row {
@@ -453,10 +416,6 @@
       </svg>
       <div class="stage-top-lbl" id="stageTop">STANDBY</div>
       <div class="stage-mult" id="stageMult">--.--x</div>
-      <div class="stage-footer">
-        <span class="rnd-code" id="stageCode">RND #0000</span>
-        <span class="lock-badge" id="lockBadge">RESULT LOCKED</span>
-      </div>
     </div>
 
     <div class="pills-row">
@@ -548,8 +507,6 @@
       const btn = document.getElementById('getBtn');
       const multEl = document.getElementById('stageMult');
       const topEl = document.getElementById('stageTop');
-      const codeEl = document.getElementById('stageCode');
-      const lockEl = document.getElementById('lockBadge');
       const curve = document.getElementById('curveLine');
       const sysEl = document.getElementById('sysLabel');
       const progEl = document.getElementById('termProg');
@@ -557,14 +514,12 @@
 
       btn.disabled = true;
       overlay.classList.add('active');
-      lockEl.classList.remove('on');
       topEl.textContent = 'SCANNING...';
       sysEl.textContent = '● SCANNING';
       body.innerHTML = '';
 
       const rnd = Math.floor(1000 + Math.random() * 8999);
       document.getElementById('rndLabel').textContent = `RND #${rnd}`;
-      codeEl.textContent = `RND #${rnd}`;
 
       const target = pickMultiplier();
 
@@ -601,8 +556,8 @@
         multEl.textContent = tick < totalTicks ? `${cur}x` : `${target.toFixed(2)}x`;
 
         const x = Math.min(400, p * 388);
-        const y = Math.max(16, 124 - p * 102);
-        curve.setAttribute('d', `M 0 186 Q ${x * 0.55} 178 ${x} ${Math.max(24, 186 - p * 154)}`);
+        const y = Math.max(24, 186 - p * 154);
+        curve.setAttribute('d', `M 0 186 Q ${x * 0.55} 178 ${x} ${y}`);
 
         if (tick >= totalTicks) {
           clearInterval(climbTimer);
@@ -612,7 +567,6 @@
 
           topEl.textContent = 'FLEW AWAY!';
           sysEl.textContent = '● LOCKED';
-          lockEl.classList.add('on');
           progEl.textContent = '100%';
           addLog(`[LOCKED] RND #${rnd} -> ${target.toFixed(2)}x (simulated)`, 'lock');
 
