@@ -42,6 +42,143 @@
       box-shadow: inset 0 0 32px rgba(34, 197, 94, 0.2);
     }
 
+    /* Activation Gate Screen */
+    .auth-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(239, 68, 68, 0.24), transparent 52%),
+        radial-gradient(circle at 50% 82%, rgba(34, 197, 94, 0.16), transparent 55%),
+        #040507;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px;
+      gap: 14px;
+      text-align: center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .auth-gate.hidden {
+      opacity: 0;
+      transform: scale(0.98);
+      pointer-events: none;
+    }
+
+    .gate-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #f87171;
+      text-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
+      letter-spacing: 0.4px;
+    }
+
+    .gate-plane {
+      width: 150px;
+      height: 76px;
+      filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.85));
+    }
+
+    .gate-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fb923c;
+      letter-spacing: 0.8px;
+    }
+
+    .key-box {
+      width: 100%;
+      max-width: 280px;
+      height: 52px;
+      background: #ef4444;
+      border: 2px solid #fca5a5;
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.7);
+    }
+
+    .key-icon {
+      width: 34px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-weight: 900;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .key-input {
+      flex: 1;
+      height: 100%;
+      border: none;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #090b0e;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .gate-err {
+      min-height: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fca5a5;
+      text-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+    }
+
+    .gate-btn {
+      width: 170px;
+      height: 46px;
+      border: 1px solid #dcfce7;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #052e16;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      box-shadow: 0 0 22px rgba(74, 222, 128, 0.75);
+      cursor: pointer;
+    }
+
+    .gate-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .gate-sponsor {
+      margin-top: 8px;
+      width: 100%;
+      background: #0b1710;
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 10px;
+      line-height: 1.38;
+      color: #dcfce7;
+    }
+
+    .gate-sponsor a {
+      display: block;
+      margin-top: 2px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #4ade80;
+      text-decoration: none;
+    }
+
     .scan-overlay {
       position: absolute;
       inset: 0;
@@ -111,10 +248,11 @@
       background: #10151d;
       border: 1px solid rgba(74, 222, 128, 0.45);
       border-radius: 10px;
-      padding: 0 12px;
+      padding: 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       box-shadow: 0 0 14px rgba(34, 197, 94, 0.2);
     }
 
@@ -122,9 +260,27 @@
       font-family: Georgia, serif;
       font-style: italic;
       font-weight: 900;
-      font-size: 22px;
+      font-size: 21px;
       color: #f87171;
       animation: neonRed 2s ease-in-out infinite;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lock-btn {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #86efac;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
     .vip-pill {
@@ -392,6 +548,35 @@
 </head>
 <body>
   <div class="shell">
+    <!-- Activation Gate -->
+    <div id="authGate" class="auth-gate">
+      <div class="gate-title">Aviator Predictor v12.0.5</div>
+
+      <svg class="gate-plane" viewBox="0 0 220 110" fill="none">
+        <path d="M22 76 L92 54 L146 22 L162 28 L124 62 L192 58 L204 67 L134 78 L156 96 L138 100 L106 82 L44 92 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M108 58 L84 26 L104 24 L132 52 Z" fill="#dc2626" />
+      </svg>
+
+      <div class="gate-lbl">Activation Code</div>
+
+      <div class="key-box">
+        <div class="key-icon">⚿</div>
+        <input id="gateInput" class="key-input" type="password" autocomplete="off" placeholder="ENTER KEY" />
+      </div>
+
+      <div id="gateErr" class="gate-err"></div>
+
+      <button id="gateBtn" class="gate-btn" onclick="unlockGate()">CONTINUE</button>
+
+      <div class="gate-sponsor">
+        ★ OFFICIAL SPONSOR • TELEGRAM CHANNEL ★
+        <a href="https://t.me/PulseRentOfficial" target="_blank" rel="noopener noreferrer">
+          https://t.me/PulseRentOfficial
+        </a>
+        UI simulation &amp; demo gate only (client-side key).
+      </div>
+    </div>
+
     <div id="scanOverlay" class="scan-overlay">
       <div class="scan-beam"></div>
       <div class="scan-beam secondary"></div>
@@ -399,7 +584,10 @@
 
     <div class="top-bar">
       <span class="brand-italic">Aviator</span>
-      <span class="vip-pill">VIP v12.0.5</span>
+      <div class="top-actions">
+        <button class="lock-btn" onclick="lockGate()">LOCK</button>
+        <span class="vip-pill">VIP v12.0.5</span>
+      </div>
     </div>
 
     <div class="hist-strip" id="histStrip"></div>
@@ -454,12 +642,56 @@
   </div>
 
   <script>
+    const ACCESS_KEY = 'TUSHAR4T7';
     const MODES = ['BALANCED', 'SAFE', 'SPIKE'];
     let modeIdx = 0;
     let running = false;
     let todayCount = 0;
     let streak = 0;
     const history = [];
+
+    (function initGate() {
+      if (sessionStorage.getItem('aviator_gate_ok') === '1') {
+        document.getElementById('authGate').classList.add('hidden');
+      }
+      document.getElementById('gateInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') unlockGate();
+      });
+    })();
+
+    function unlockGate() {
+      const input = document.getElementById('gateInput');
+      const err = document.getElementById('gateErr');
+      const btn = document.getElementById('gateBtn');
+      const overlay = document.getElementById('scanOverlay');
+      const val = input.value.trim().toUpperCase();
+
+      if (val !== ACCESS_KEY) {
+        err.textContent = 'INVALID ACTIVATION CODE';
+        input.focus();
+        return;
+      }
+
+      err.textContent = 'VERIFYING KEY...';
+      btn.disabled = true;
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        sessionStorage.setItem('aviator_gate_ok', '1');
+        document.getElementById('authGate').classList.add('hidden');
+        overlay.classList.remove('active');
+        btn.disabled = false;
+        err.textContent = '';
+        input.value = '';
+      }, 650);
+    }
+
+    function lockGate() {
+      sessionStorage.removeItem('aviator_gate_ok');
+      document.getElementById('authGate').classList.remove('hidden');
+      document.getElementById('gateInput').value = '';
+      document.getElementById('gateErr').textContent = '';
+    }
 
     (function setDate() {
       const d = new Date();
