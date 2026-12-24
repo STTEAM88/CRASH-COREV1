@@ -75,6 +75,46 @@
       display: none !important;
     }
 
+    @keyframes spinRed {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-ring {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid #fee2e2;
+      border-top-color: #dc2626;
+      animation: spinRed 0.85s linear infinite;
+    }
+
+    .splash-logo {
+      width: 240px;
+      height: 150px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #dc2626;
+      background: #ffffff;
+    }
+
+    .splash-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .splash-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #dc2626;
+    }
+
     .section-title {
       width: 100%;
       text-align: center;
@@ -95,6 +135,7 @@
       background: #ffffff;
       border-radius: 12px;
       overflow: hidden;
+      border: 1.5px solid #fecaca;
     }
 
     .plane-brand img {
@@ -112,7 +153,7 @@
     }
 
     .site-card {
-      height: 76px;
+      height: 78px;
       border-radius: 12px;
       background: #ffffff;
       border: 1.5px solid #e5e7eb;
@@ -133,7 +174,7 @@
 
     .site-card img {
       max-width: 92%;
-      max-height: 42px;
+      max-height: 44px;
       object-fit: contain;
       display: block;
     }
@@ -183,6 +224,10 @@
       cursor: pointer;
     }
 
+    .btn-red:active {
+      background: #b91c1c;
+    }
+
     .btn-outline {
       width: 100%;
       height: 44px;
@@ -205,7 +250,7 @@
 
     .display-box {
       width: 100%;
-      height: 168px;
+      height: 176px;
       flex-shrink: 0;
       background: #ffffff;
       border: 2.5px solid #dc2626;
@@ -227,7 +272,7 @@
 
     .disp-mult {
       font-family: 'Orbitron', sans-serif;
-      font-size: 50px;
+      font-size: 52px;
       font-weight: 900;
       color: #dc2626;
       line-height: 1;
@@ -251,11 +296,21 @@
 <body>
   <div class="app-shell">
     <div class="topbar">
-      <span id="topSite">AVIATOR v12.0.5</span>
-      <span id="topRound">READY</span>
+      <span id="topSite">AVIATOR</span>
+      <span id="topStatus">LOADING</span>
     </div>
 
-    <div id="sitesScreen" class="screen sites-screen">
+    <!-- 1. Splash + Loading -->
+    <div id="splashScreen" class="screen">
+      <div class="splash-logo">
+        <img id="splashAviatorImg" alt="Aviator Logo" />
+      </div>
+      <div class="loader-ring"></div>
+      <div class="splash-txt">LOADING SYSTEM...</div>
+    </div>
+
+    <!-- 2. Choose Betting Site -->
+    <div id="sitesScreen" class="screen sites-screen hidden">
       <div class="section-title">CHOOSE BETTING SITE</div>
       <div class="plane-brand">
         <img id="aviatorImg" alt="Aviator Logo" />
@@ -263,25 +318,27 @@
       <div class="site-grid" id="siteGrid"></div>
     </div>
 
+    <!-- 3. Password / Activation Gate -->
     <div id="authScreen" class="screen hidden">
       <div class="section-title" id="authSiteHeading">1XBET</div>
       <div class="plane-brand">
         <img id="authAviatorImg" alt="Aviator Logo" />
       </div>
-      <input id="codeInput" class="code-input" type="password" placeholder="ENTER ACTIVATION CODE" />
+      <input id="codeInput" class="code-input" type="password" placeholder="ENTER PASSWORD" />
       <div id="codeErr" class="err-txt"></div>
       <div class="actions-stack">
-        <button class="btn-red" onclick="verifyCode()">CONTINUE</button>
+        <button class="btn-red" onclick="verifyCode()">LOGIN</button>
         <button class="btn-outline" onclick="show('sitesScreen')">CHANGE SITE</button>
       </div>
     </div>
 
+    <!-- 4. Clean Multiplier View (No Round Counter) -->
     <div id="gameScreen" class="screen game-screen hidden">
       <div class="plane-brand">
         <img id="gameAviatorImg" alt="Aviator Logo" />
       </div>
       <div class="display-box">
-        <div class="disp-label">NEXT ROUND</div>
+        <div class="disp-label">SIGNAL</div>
         <div class="disp-mult" id="multVal">--.--x</div>
         <div class="disp-sub" id="statusSub">TAP NEXT NUMBER</div>
       </div>
@@ -294,17 +351,15 @@
 
   <script>
     const PASS_CODE = 'TUSHAR4T7';
-    let roundNo = 0;
 
-    // Update these filenames to match each uploaded .jpg in CRASH-COREV1/
     const FILES = {
-      aviator: '85092e36302014dac2140125ca9e706f.jpg',
-      hgnice: '0517616826b175c7b0c8d30a5795b96b.jpg',
-      dkwin: '076b0ebb293fb5695b2676e500bbf8f1.jpg',
-      sportybet: '2762ffe338c108b46c37a0080732e914.jpg',
+      aviator: 'c6fcf1e125406e1bc3f1a459ce44aad4.jpg',
+      onexbet: '85092e36302014dac2140125ca9e706f.jpg',
+      melbet: '2762ffe338c108b46c37a0080732e914.jpg',
       onewin: 'a3ff90c0b217b69f4d019835f2d67c8a.jpg',
-      melbet: 'a9748b8a1e00e52e030d088ff20205e3.jpg',
-      onexbet: 'c6fcf1e125406e1bc3f1a459ce44aad4.jpg'
+      sportybet: '076b0ebb293fb5695b2676e500bbf8f1.jpg',
+      dkwin: '0517616826b175c7b0c8d30a5795b96b.jpg',
+      hgnice: 'a9748b8a1e00e52e030d088ff20205e3.jpg'
     };
 
     const SITES = [
@@ -317,9 +372,8 @@
     ];
 
     function setAviatorLogos() {
-      ['aviatorImg', 'authAviatorImg', 'gameAviatorImg'].forEach(id => {
-        const el = document.getElementById(id);
-        el.src = FILES.aviator;
+      ['splashAviatorImg', 'aviatorImg', 'authAviatorImg', 'gameAviatorImg'].forEach(id => {
+        document.getElementById(id).src = FILES.aviator;
       });
     }
 
@@ -346,7 +400,7 @@
     }
 
     function show(id) {
-      ['sitesScreen', 'authScreen', 'gameScreen'].forEach(s => {
+      ['splashScreen', 'sitesScreen', 'authScreen', 'gameScreen'].forEach(s => {
         document.getElementById(s).classList.add('hidden');
       });
       document.getElementById(id).classList.remove('hidden');
@@ -354,7 +408,7 @@
 
     function pickSite(site) {
       document.getElementById('topSite').textContent = site.toUpperCase();
-      document.getElementById('topRound').textContent = 'LOCKED';
+      document.getElementById('topStatus').textContent = 'LOCKED';
       document.getElementById('authSiteHeading').textContent = site.toUpperCase();
       document.getElementById('codeInput').value = '';
       document.getElementById('codeErr').textContent = '';
@@ -364,11 +418,10 @@
     function verifyCode() {
       const val = document.getElementById('codeInput').value.trim();
       if (val !== PASS_CODE) {
-        document.getElementById('codeErr').textContent = 'INVALID CODE';
+        document.getElementById('codeErr').textContent = 'INVALID PASSWORD';
         return;
       }
-      roundNo = 0;
-      document.getElementById('topRound').textContent = 'WAITING';
+      document.getElementById('topStatus').textContent = 'READY';
       document.getElementById('multVal').textContent = '--.--x';
       document.getElementById('statusSub').textContent = 'TAP NEXT NUMBER';
       show('gameScreen');
@@ -385,15 +438,18 @@
     }
 
     function nextNumber() {
-      roundNo += 1;
       const val = generateBalancedMultiplier();
-      document.getElementById('topRound').textContent = `ROUND #${String(roundNo).padStart(2, '0')}`;
       document.getElementById('multVal').textContent = `${val}x`;
       document.getElementById('statusSub').textContent = 'SIMULATED OUTPUT';
     }
 
     setAviatorLogos();
     buildSiteGrid();
+
+    setTimeout(() => {
+      document.getElementById('topStatus').textContent = 'SELECT SITE';
+      show('sitesScreen');
+    }, 2200);
   </script>
 </body>
 </html>
