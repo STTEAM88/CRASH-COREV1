@@ -37,20 +37,35 @@
       flex-direction: column;
       gap: 6px;
       overflow: hidden;
-      border-left: 1px solid rgba(74, 222, 128, 0.55);
-      border-right: 1px solid rgba(74, 222, 128, 0.55);
-      box-shadow: inset 0 0 28px rgba(34, 197, 94, 0.16);
+      border-left: 1px solid rgba(74, 222, 128, 0.6);
+      border-right: 1px solid rgba(74, 222, 128, 0.6);
+      box-shadow: inset 0 0 32px rgba(34, 197, 94, 0.2);
     }
 
-    /* Subtle scan beam */
+    /* Stronger scan overlay across the frame */
     .scan-overlay {
       position: absolute;
       inset: 0;
       z-index: 30;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.2s ease;
-      box-shadow: inset 0 0 34px rgba(74, 222, 128, 0.52);
+      transition: opacity 0.16s ease;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(74, 222, 128, 0.11) 0px,
+          rgba(74, 222, 128, 0.11) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(34, 197, 94, 0.05) 0px,
+          rgba(34, 197, 94, 0.05) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+      box-shadow: inset 0 0 54px rgba(74, 222, 128, 0.78);
     }
 
     .scan-overlay.active { opacity: 1; }
@@ -59,30 +74,36 @@
       position: absolute;
       left: 0;
       right: 0;
-      height: 2px;
+      height: 4px;
       background: linear-gradient(90deg, transparent, #4ade80, #ffffff, #4ade80, transparent);
-      box-shadow: 0 0 16px #4ade80, 0 0 26px #22c55e;
-      animation: sweepBeam 2.1s linear infinite;
+      box-shadow: 0 0 22px #4ade80, 0 0 42px #22c55e;
+      animation: sweepBeam 0.85s linear infinite;
+    }
+
+    .scan-beam.secondary {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #86efac, transparent);
+      animation: sweepBeam 1.35s linear reverse infinite;
     }
 
     @keyframes sweepBeam {
-      0%   { top: -2px; }
+      0%   { top: -6px; }
       100% { top: 100%; }
     }
 
     @keyframes neonRed {
-      0%, 100% { text-shadow: 0 0 10px rgba(248, 113, 113, 0.8), 0 0 24px rgba(239, 68, 68, 0.55); }
-      50%      { text-shadow: 0 0 16px rgba(254, 202, 202, 1), 0 0 34px rgba(239, 68, 68, 0.95); }
+      0%, 100% { text-shadow: 0 0 10px rgba(248, 113, 113, 0.85), 0 0 24px rgba(239, 68, 68, 0.6); }
+      50%      { text-shadow: 0 0 18px rgba(254, 202, 202, 1), 0 0 36px rgba(239, 68, 68, 0.95); }
     }
 
     @keyframes neonGreen {
-      0%, 100% { text-shadow: 0 0 9px rgba(74, 222, 128, 0.75), 0 0 18px rgba(34, 197, 94, 0.45); }
-      50%      { text-shadow: 0 0 16px rgba(187, 247, 208, 1), 0 0 30px rgba(74, 222, 128, 0.9); }
+      0%, 100% { text-shadow: 0 0 9px rgba(74, 222, 128, 0.8), 0 0 18px rgba(34, 197, 94, 0.5); }
+      50%      { text-shadow: 0 0 16px rgba(187, 247, 208, 1), 0 0 32px rgba(74, 222, 128, 0.95); }
     }
 
     @keyframes btnGlow {
-      0%, 100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.75), 0 0 28px rgba(34, 197, 94, 0.5); }
-      50%      { box-shadow: 0 0 24px rgba(134, 239, 172, 1), 0 0 44px rgba(34, 197, 94, 0.95); }
+      0%, 100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.8), 0 0 28px rgba(34, 197, 94, 0.55); }
+      50%      { box-shadow: 0 0 26px rgba(134, 239, 172, 1), 0 0 46px rgba(34, 197, 94, 0.95); }
     }
 
     .top-bar {
@@ -95,7 +116,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.18);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.2);
     }
 
     .brand-italic {
@@ -138,7 +159,6 @@
       padding: 2px 7px;
       border-radius: 6px;
       white-space: nowrap;
-      box-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
     }
 
     .h-item.pink { color: #e879f9; border-color: rgba(232, 121, 249, 0.45); }
@@ -263,7 +283,6 @@
       font-size: 9.8px;
       font-weight: 800;
       color: #f8fafc;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.16);
     }
 
     .action-row {
@@ -412,6 +431,7 @@
   <div class="shell">
     <div id="scanOverlay" class="scan-overlay">
       <div class="scan-beam"></div>
+      <div class="scan-beam secondary"></div>
     </div>
 
     <div class="top-bar">
@@ -434,7 +454,7 @@
       <div class="stage-top-lbl" id="stageTop">STANDBY</div>
       <div class="stage-mult" id="stageMult">--.--x</div>
       <div class="stage-footer">
-        <span class="rnd-code" id="stageCode">NODE: AYT-5204</span>
+        <span class="rnd-code" id="stageCode">RND #0000</span>
         <span class="lock-badge" id="lockBadge">RESULT LOCKED</span>
       </div>
     </div>
@@ -482,18 +502,6 @@
     let streak = 0;
     const history = [];
 
-    // Custom serial lines (edit this array to show your own lines)
-    const CUSTOM_LINES = [
-      'Initializing Aviator Predictor simulation...',
-      'Connecting to simulated telemetry nodes...',
-      '[OK] Connection established: 185.43.12.9',
-      'Verifying TLS/SSL certificate handshake...',
-      '[OK] Handshake check completed',
-      'Syncing UI payload & round display...',
-      'Accessing RNG distribution preview...',
-      'Sponsor verified: https://t.me/PulseRentOfficial'
-    ];
-
     (function setDate() {
       const d = new Date();
       document.getElementById('dateTxt').textContent =
@@ -528,7 +536,7 @@
       if (cls) el.className = cls;
       el.textContent = text;
       body.appendChild(el);
-      while (body.children.length > 36) body.removeChild(body.firstChild);
+      while (body.children.length > 48) body.removeChild(body.firstChild);
       body.scrollTop = body.scrollHeight;
     }
 
@@ -542,31 +550,44 @@
       const topEl = document.getElementById('stageTop');
       const codeEl = document.getElementById('stageCode');
       const lockEl = document.getElementById('lockBadge');
-      const progEl = document.getElementById('termProg');
       const curve = document.getElementById('curveLine');
       const sysEl = document.getElementById('sysLabel');
+      const progEl = document.getElementById('termProg');
+      const body = document.getElementById('termBody');
 
       btn.disabled = true;
       overlay.classList.add('active');
       lockEl.classList.remove('on');
       topEl.textContent = 'SCANNING...';
       sysEl.textContent = '● SCANNING';
+      body.innerHTML = '';
 
       const rnd = Math.floor(1000 + Math.random() * 8999);
       document.getElementById('rndLabel').textContent = `RND #${rnd}`;
-      codeEl.textContent = `NODE: AYT-${rnd}`;
+      codeEl.textContent = `RND #${rnd}`;
 
       const target = pickMultiplier();
-      document.getElementById('termBody').innerHTML = '';
 
-      let lineIdx = 0;
+      const lines = [
+        'Initializing Aviator Predictor simulation...',
+        'Connecting to simulated telemetry nodes...',
+        '[OK] Connection established: 185.43.12.9',
+        'Verifying TLS/SSL certificate handshake...',
+        '[OK] Handshake check completed',
+        'Syncing UI payload & round display...',
+        `Game-Server-ID: AYT-${rnd}-PROD-EU`,
+        'Accessing RNG distribution preview...',
+        'Scanning viewport frame & multiplier curve...',
+        'Calculating weighted round target...'
+      ];
+
+      let i = 0;
       const logTimer = setInterval(() => {
         if (!running) { clearInterval(logTimer); return; }
-        const txt = CUSTOM_LINES[lineIdx % CUSTOM_LINES.length]
-          .replace('AYT-5204', `AYT-${rnd}`);
+        const txt = lines[i % lines.length];
         addLog(txt, txt.startsWith('[OK]') ? 'ok' : '');
-        lineIdx += 1;
-      }, 300);
+        i += 1;
+      }, 220);
 
       const totalTicks = 52;
       let tick = 0;
@@ -580,8 +601,8 @@
         multEl.textContent = tick < totalTicks ? `${cur}x` : `${target.toFixed(2)}x`;
 
         const x = Math.min(400, p * 388);
-        const y = Math.max(24, 186 - p * 154);
-        curve.setAttribute('d', `M 0 186 Q ${x * 0.55} 180 ${x} ${y}`);
+        const y = Math.max(16, 124 - p * 102);
+        curve.setAttribute('d', `M 0 186 Q ${x * 0.55} 178 ${x} ${Math.max(24, 186 - p * 154)}`);
 
         if (tick >= totalTicks) {
           clearInterval(climbTimer);
