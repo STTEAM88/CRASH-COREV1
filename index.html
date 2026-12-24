@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aviator Predictor v12.0.5</title>
+  <title>Aviator Predictor — Neon Stage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     * {
@@ -20,626 +20,386 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #050507;
+      background: #07080c;
       color: #f8fafc;
       overflow: hidden;
     }
 
-    .app-shell {
+    .shell {
       width: 100%;
       max-width: 420px;
       height: 100dvh;
       margin: 0 auto;
-      background: #050507;
+      background: #0b0d13;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      padding: 10px;
       overflow: hidden;
-      position: relative;
+      border-left: 1px solid rgba(239, 68, 68, 0.25);
+      border-right: 1px solid rgba(239, 68, 68, 0.25);
     }
 
-    .red-bar {
-      width: 100%;
-      height: 50px;
+    /* Header Strip */
+    .hdr {
+      height: 46px;
       flex-shrink: 0;
-      background: linear-gradient(90deg, #b91c1c, #dc2626, #ef4444);
-      color: #ffffff;
+      background: #12151f;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 10px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 800;
+      justify-content: space-between;
+    }
+
+    .brand-neon {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 21px;
+      color: #ff2e4c;
+      text-shadow: 0 0 10px rgba(255, 46, 76, 0.75);
       letter-spacing: 0.4px;
     }
 
-    .screen {
-      flex: 1;
-      width: 100%;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      overflow-y: auto;
-      background: #050507;
-    }
-
-    .screen.light-stage {
-      background: #ffffff;
-      color: #dc2626;
-      justify-content: space-between;
-      padding-top: 18px;
-      padding-bottom: 18px;
-    }
-
-    .sites-screen {
-      justify-content: flex-start;
-      padding-top: 10px;
-      gap: 12px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @keyframes spinRed {
-      to { transform: rotate(360deg); }
-    }
-
-    .loader-ring {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 5px solid rgba(239, 68, 68, 0.2);
-      border-top-color: #ef4444;
-      animation: spinRed 0.85s linear infinite;
-      flex-shrink: 0;
-    }
-
-    .title-red {
+    .status-neon {
       font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
-      font-weight: 900;
-      color: #ef4444;
-      text-align: center;
-      letter-spacing: 0.6px;
-    }
-
-    .ver-txt {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 16px;
+      font-size: 10px;
       font-weight: 800;
-      color: #f87171;
-    }
-
-    .logo-frame {
-      width: 224px;
-      height: 116px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0b0b0e;
-      border: 1.5px solid rgba(239, 68, 68, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .logo-frame.white-frame {
-      background: #ffffff;
-      border: 2px solid #dc2626;
-    }
-
-    .logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .note-box {
-      width: 100%;
-      background: #0e0e12;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .note-title {
-      color: #ef4444;
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .note-line {
-      color: #f87171;
-      font-size: 13px;
-      line-height: 1.45;
-      font-weight: 600;
-    }
-
-    .site-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
-
-    .site-card {
-      height: 76px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1.5px solid rgba(239, 68, 68, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px;
-      cursor: pointer;
-    }
-
-    .site-card:active {
-      transform: scale(0.98);
-      border-color: #ef4444;
-    }
-
-    .site-card img {
-      max-width: 92%;
-      max-height: 44px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .site-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: #dc2626;
-    }
-
-    .footer-red {
-      margin-top: auto;
-      width: 100%;
-      background: #dc2626;
-      color: #ffffff;
-      text-align: center;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* Reference White Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-
-    .white-modal {
-      width: 100%;
-      max-width: 310px;
-      background: #ffffff;
-      color: #111827;
-      border-radius: 6px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #1f2937;
-    }
-
-    .modal-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .modal-wait {
-      font-size: 14px;
-      color: #4b5563;
-      font-weight: 600;
-    }
-
-    /* Activation Code */
-    .code-box {
-      width: 100%;
-      max-width: 310px;
-      background: #ef4444;
-      border-radius: 12px;
-      padding: 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .key-icon {
-      padding-left: 8px;
-      font-size: 19px;
-      color: #111827;
-      font-weight: 900;
-    }
-
-    .code-input {
-      flex: 1;
-      height: 44px;
-      border: none;
-      border-radius: 8px;
-      background: #ffffff;
-      color: #111827;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 0 10px;
-      outline: none;
-      letter-spacing: 1px;
-    }
-
-    .err-txt {
-      min-height: 18px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #f87171;
-      text-align: center;
-    }
-
-    .btn-green {
-      width: 100%;
-      max-width: 280px;
-      height: 46px;
-      border: none;
-      border-radius: 6px;
-      background: #4ade80;
-      color: #052e16;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13.5px;
-      font-weight: 900;
+      color: #4ade80;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
       letter-spacing: 0.8px;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
-    /* Waiting Round */
-    .waiting-card {
-      width: 100%;
-      background: radial-gradient(circle, #1f1416 0%, #09090c 78%);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 14px;
-      padding: 18px 14px;
+    /* Top Mini History Strip */
+    .mini-hist {
+      height: 28px;
+      flex-shrink: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 12px;
-    }
-
-    .waiting-txt {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-      text-align: center;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #27272a;
-      border-radius: 999px;
+      gap: 5px;
       overflow: hidden;
+      padding: 0 2px;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 35%;
-      background: #ef4444;
-      transition: width 0.3s ease;
+    .m-chip {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #141824;
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      white-space: nowrap;
     }
 
-    /* Signal Screen */
-    .signal-box {
-      width: 100%;
-      height: 170px;
+    .m-chip.hi {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    /* BOX 1: Main Screen */
+    .box-screen {
+      position: relative;
+      height: 215px;
       flex-shrink: 0;
-      background: #ffffff;
-      border: 2.5px solid #dc2626;
-      border-radius: 16px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 20% 85%, rgba(225, 29, 72, 0.45), transparent 55%),
+        repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.03) 0deg 10deg, transparent 10deg 20deg),
+        #07080c;
+      border: 1.5px solid rgba(255, 46, 76, 0.65);
+      box-shadow: inset 0 0 26px rgba(255, 46, 76, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      overflow: hidden;
     }
 
-    .sig-lbl {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      color: #dc2626;
-      letter-spacing: 1.4px;
+    .curve-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
-    .sig-val {
+    .mult-neon {
+      position: relative;
+      z-index: 2;
       font-family: 'Orbitron', sans-serif;
-      font-size: 50px;
+      font-size: 52px;
       font-weight: 900;
-      color: #dc2626;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(255, 46, 76, 0.95), 0 0 36px rgba(225, 29, 72, 0.65);
       line-height: 1;
     }
 
-    .sig-sub {
-      font-size: 12px;
-      font-weight: 700;
-      color: #ef4444;
+    .mult-neon.hit {
+      color: #ff4d67;
     }
 
-    .actions-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+    .screen-tag {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #fda4af;
+      text-shadow: 0 0 8px rgba(255, 46, 76, 0.7);
+    }
+
+    /* BOX 2: Get Prediction (Left) + Side Control (Right) */
+    .box-predict {
+      height: 92px;
       flex-shrink: 0;
+      background: #12151f;
+      border: 1.5px solid rgba(255, 46, 76, 0.55);
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 10px;
+      align-items: stretch;
     }
 
-    .btn-red {
-      width: 100%;
-      height: 46px;
+    .btn-predict {
       border: none;
       border-radius: 10px;
-      background: #dc2626;
+      background: linear-gradient(180deg, #22c55e, #15803d);
       color: #ffffff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 900;
+      letter-spacing: 0.6px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.35);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .btn-predict:active {
+      transform: scale(0.98);
+    }
+
+    .btn-predict:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #dcfce7;
+    }
+
+    .side-panel {
+      background: #0a0c12;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .side-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .mode-btn {
+      width: 100%;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 46, 76, 0.6);
+      background: rgba(255, 46, 76, 0.14);
+      color: #ff6b81;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(255, 46, 76, 0.65);
       cursor: pointer;
     }
 
-    .btn-outline {
-      width: 100%;
-      height: 42px;
-      border: 2px solid #dc2626;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #dc2626;
+    .side-note {
+      font-size: 9.5px;
+      color: #cbd5e1;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* BOX 3: Hacking Code Scanner */
+    .box-code {
+      flex: 1;
+      min-height: 120px;
+      background: #07090e;
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .code-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 800;
-      cursor: pointer;
+      color: #4ade80;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
+      border-bottom: 1px solid rgba(74, 222, 128, 0.18);
+      padding-bottom: 5px;
+    }
+
+    .code-feed {
+      flex: 1;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #86efac;
+      text-shadow: 0 0 6px rgba(74, 222, 128, 0.35);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .code-feed .warn {
+      color: #ff6b81;
+      text-shadow: 0 0 6px rgba(255, 107, 129, 0.5);
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="shell">
 
-    <!-- 1. Splash -->
-    <div id="splashScreen" class="screen">
-      <div class="title-red">AVIATOR PREDICTOR</div>
-      <div class="ver-txt">v12.0.5</div>
-      <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
-      <div class="loader-ring"></div>
+    <!-- Top Brand Bar -->
+    <div class="hdr">
+      <span class="brand-neon">Aviator</span>
+      <span class="status-neon" id="topState">SCANNER READY</span>
     </div>
 
-    <!-- 2. Note -->
-    <div id="noteScreen" class="screen hidden" style="justify-content:flex-start; padding-top:0;">
-      <div class="red-bar">v12.0.5</div>
-      <div style="flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
-        <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
-        <div class="note-box">
-          <div class="note-line">This is the Original Aviator Predictor</div>
-          <div class="note-title">Note</div>
-          <div class="note-line">1. The app works for only 3 weeks</div>
-          <div class="note-line">2. Don't share ••• If you mistakenly share you will face Server Error</div>
-        </div>
-        <div class="loader-ring"></div>
+    <!-- Compact History -->
+    <div class="mini-hist" id="miniHist"></div>
+
+    <!-- BOX 1: Multiplier Screen -->
+    <div class="box-screen">
+      <svg class="curve-svg" viewBox="0 0 400 215" preserveAspectRatio="none">
+        <path id="curvePath" d="M 0 215 L 0 215" fill="none" stroke="#ff2e4c" stroke-width="4" stroke-linecap="round" />
+      </svg>
+      <div class="mult-neon" id="multOut">--.--x</div>
+      <div class="screen-tag" id="tagOut">PRESS GET PREDICTION</div>
+    </div>
+
+    <!-- BOX 2: Left Get Prediction + Right Mode -->
+    <div class="box-predict">
+      <button class="btn-predict" id="predBtn" onclick="startScan()">
+        <span>GET PREDICTION</span>
+        <span class="btn-sub">SCAN &amp; LOCK</span>
+      </button>
+
+      <div class="side-panel">
+        <span class="side-lbl">PROFILE</span>
+        <button class="mode-btn" id="modeBtn" onclick="cycleMode()">BALANCED</button>
+        <span class="side-note" id="modeHint">1.05x – 25x+</span>
       </div>
     </div>
 
-    <!-- 3. Choose Your Betting Site -->
-    <div id="sitesScreen" class="screen sites-screen hidden" style="padding-top:0;">
-      <div class="red-bar">Choose Your Betting Site</div>
-      <div class="title-red" style="font-size:15px;">Aviator Predictor v12.0.5</div>
-      <div class="site-grid" id="siteGrid"></div>
-      <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
-      <div class="footer-red">Telegram @legit_aviator_predictor</div>
-    </div>
-
-    <!-- 4. Connecting Screen -->
-    <div id="connectingScreen" class="screen hidden">
-      <div class="title-red">Connecting...</div>
-      <div id="connectingSite" class="ver-txt">1XBET</div>
-      <div class="loader-ring"></div>
-    </div>
-
-    <!-- 5. Activation Code -->
-    <div id="activationScreen" class="screen hidden">
-      <div class="title-red">Aviator Predictor v12.0.5</div>
-      <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
-      <div class="note-title">Activation Code</div>
-      <div class="code-box">
-        <span class="key-icon">⚿</span>
-        <input id="codeInput" class="code-input" type="password" placeholder="Enter Code" />
+    <!-- BOX 3: Hacking Code Feed -->
+    <div class="box-code">
+      <div class="code-hdr">
+        <span>HACKING CODE</span>
+        <span id="scanPct">0%</span>
       </div>
-      <div id="codeErr" class="err-txt"></div>
-      <div class="loader-ring" style="width:38px; height:38px; border-width:4px;"></div>
-      <button class="btn-green" onclick="submitCode()">CONTINUE</button>
-    </div>
-
-    <!-- 6. Waiting For Next Round + START GAME -->
-    <div id="waitingScreen" class="screen hidden" style="justify-content:flex-start; padding-top:0;">
-      <div class="red-bar">Aviator Predictor v12.0.5</div>
-      <div style="flex:1; width:100%; padding:14px 16px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:12px;">
-        <div class="waiting-card">
-          <div class="waiting-txt">WAITING FOR NEXT ROUND</div>
-          <div class="progress-track"><div id="roundBar" class="progress-fill"></div></div>
-          <div class="logo-frame"><img class="js-aviator" alt="Aviator" /></div>
-        </div>
-        <div class="loader-ring" style="width:40px; height:40px; border-width:4px;"></div>
-        <button class="btn-green" onclick="openSignalView()">START GAME</button>
-        <div class="footer-red">Telegram @legit_aviator_predictor</div>
-      </div>
-    </div>
-
-    <!-- 7. Signal / Multiplier Screen -->
-    <div id="signalScreen" class="screen light-stage hidden">
-      <div class="logo-frame white-frame"><img class="js-aviator" alt="Aviator" /></div>
-      <div class="signal-box">
-        <div class="sig-lbl" id="activeSiteLbl">1XBET</div>
-        <div class="sig-val" id="sigVal">--.--x</div>
-        <div class="sig-sub" id="sigSub">TAP NEXT NUMBER</div>
-      </div>
-      <div class="actions-stack">
-        <button class="btn-red" onclick="nextNumber()">NEXT NUMBER</button>
-        <button class="btn-outline" onclick="showScreen('sitesScreen')">CHANGE SITE</button>
-      </div>
-    </div>
-
-    <!-- White Modal Popup -->
-    <div id="connectModal" class="modal-backdrop hidden">
-      <div class="white-modal">
-        <div class="modal-title">Conneting</div>
-        <div class="modal-row">
-          <div class="loader-ring" style="width:34px; height:34px; border-width:4px;"></div>
-          <div class="modal-wait">Please wait...</div>
-        </div>
-      </div>
+      <div class="code-feed" id="codeFeed">[SYS] Standby. Waiting for Get Prediction trigger...</div>
     </div>
 
   </div>
 
   <script>
-    const PASS_CODE = 'TUSHAR4T7';
-
-    const FILES = {
-      aviator: '85092e36302014dac2140125ca9e706f.jpg',
-      onexbet: 'c6fcf1e125406e1bc3f1a459ce44aad4.jpg',
-      melbet: '076b0ebb293fb5695b2676e500bbf8f1.jpg',
-      onewin: 'a3ff90c0b217b69f4d019835f2d67c8a.jpg',
-      sportybet: '0517616826b175c7b0c8d30a5795b96b.jpg',
-      dkwin: 'a9748b8a1e00e52e030d088ff20205e3.jpg',
-      hgnice: '2762ffe338c108b46c37a0080732e914.jpg'
-    };
-
-    const SITES = [
-      { label: '1XBET', img: FILES.onexbet },
-      { label: 'MELBET', img: FILES.melbet },
-      { label: '1win', img: FILES.onewin },
-      { label: 'SportyBet', img: FILES.sportybet },
-      { label: 'DKWIN', img: FILES.dkwin },
-      { label: 'HGNICE', img: FILES.hgnice }
+    const MODES = [
+      { name: 'BALANCED', hint: '1.02x – 60x+' },
+      { name: 'SAFE',     hint: '1.10x – 4.5x' },
+      { name: 'SPIKE',    hint: '2.00x – 350x+' }
     ];
+    let modeIdx = 0;
+    let busy = false;
+    const hist = [];
 
-    function showScreen(id) {
-      [
-        'splashScreen', 'noteScreen', 'sitesScreen',
-        'connectingScreen', 'activationScreen', 'waitingScreen', 'signalScreen'
-      ].forEach(s => document.getElementById(s).classList.add('hidden'));
-      document.getElementById(id).classList.remove('hidden');
+    function cycleMode() {
+      if (busy) return;
+      modeIdx = (modeIdx + 1) % MODES.length;
+      document.getElementById('modeBtn').textContent = MODES[modeIdx].name;
+      document.getElementById('modeHint').textContent = MODES[modeIdx].hint;
     }
 
-    function initAssets() {
-      document.querySelectorAll('.js-aviator').forEach(img => {
-        img.src = FILES.aviator;
-      });
-      const grid = document.getElementById('siteGrid');
-      grid.innerHTML = '';
-      SITES.forEach(s => {
-        const card = document.createElement('div');
-        card.className = 'site-card';
-        card.onclick = () => selectSite(s.label);
-
-        const img = document.createElement('img');
-        img.src = s.img;
-        img.alt = s.label;
-
-        const lbl = document.createElement('span');
-        lbl.className = 'site-label';
-        lbl.textContent = s.label;
-
-        card.appendChild(img);
-        card.appendChild(lbl);
-        grid.appendChild(card);
-      });
-    }
-
-    function selectSite(siteName) {
-      document.getElementById('connectingSite').textContent = siteName.toUpperCase();
-      document.getElementById('activeSiteLbl').textContent = siteName.toUpperCase();
-      document.getElementById('connectModal').classList.remove('hidden');
-
-      setTimeout(() => {
-        document.getElementById('connectModal').classList.add('hidden');
-        showScreen('connectingScreen');
-      }, 900);
-
-      setTimeout(() => {
-        document.getElementById('codeInput').value = '';
-        document.getElementById('codeErr').textContent = '';
-        showScreen('activationScreen');
-      }, 2000);
-    }
-
-    function submitCode() {
-      const val = document.getElementById('codeInput').value.trim();
-      if (val !== PASS_CODE) {
-        document.getElementById('codeErr').textContent = 'Invalid Activation Code';
-        return;
-      }
-      document.getElementById('codeErr').textContent = '';
-      showScreen('waitingScreen');
-      runBar();
-    }
-
-    function runBar() {
-      const bar = document.getElementById('roundBar');
-      let p = 20;
-      const t = setInterval(() => {
-        p = p >= 100 ? 25 : p + 15;
-        bar.style.width = p + '%';
-        if (document.getElementById('waitingScreen').classList.contains('hidden')) {
-          clearInterval(t);
-        }
-      }, 450);
-    }
-
-    function openSignalView() {
-      document.getElementById('sigVal').textContent = '--.--x';
-      document.getElementById('sigSub').textContent = 'TAP NEXT NUMBER';
-      showScreen('signalScreen');
-    }
-
-    function generateWeightedMultiplier() {
+    function pickTargetMultiplier() {
+      const mode = MODES[modeIdx].name;
       const r = Math.random();
-      if (r < 0.16) return (1.00 + Math.random() * 0.25).toFixed(2);
-      if (r < 0.48) return (1.26 + Math.random() * 1.24).toFixed(2);
-      if (r < 0.78) return (2.51 + Math.random() * 2.49).toFixed(2);
-      if (r < 0.94) return (5.01 + Math.random() * 19.99).toFixed(2);
-      if (r < 0.992) return (25.0 + Math.random() * 125.0).toFixed(2);
-      return (150.0 + Math.random() * 850.0).toFixed(2);
+      if (mode === 'SAFE') {
+        if (r < 0.2) return +(1.05 + Math.random() * 0.35).toFixed(2);
+        return +(1.40 + Math.random() * 3.10).toFixed(2);
+      }
+      if (mode === 'SPIKE') {
+        if (r < 0.55) return +(2.20 + Math.random() * 14.0).toFixed(2);
+        if (r < 0.92) return +(16.5 + Math.random() * 85.0).toFixed(2);
+        return +(110.0 + Math.random() * 290.0).toFixed(2);
+      }
+      // BALANCED (realistic crash curve)
+      if (r < 0.16) return +(1.00 + Math.random() * 0.22).toFixed(2);
+      if (r < 0.54) return +(1.25 + Math.random() * 2.15).toFixed(2);
+      if (r < 0.84) return +(3.45 + Math.random() * 10.5).toFixed(2);
+      if (r < 0.97) return +(15.0 + Math.random() * 45.0).toFixed(2);
+      return +(80.0 + Math.random() * 420.0).toFixed(2);
     }
 
-    function nextNumber() {
-      const val = generateWeightedMultiplier();
-      document.getElementById('sigVal').textContent = `${val}x`;
-      document.getElementById('sigSub').textContent = 'SIMULATED OUTPUT';
+    function hexChunk() {
+      const chars = '0123456789ABCDEF';
+      let out = '0x';
+      for (let i = 0; i < 10; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
     }
 
-    initAssets();
-    setTimeout(() => showScreen('noteScreen'), 1500);
-    setTimeout(() => showScreen('sitesScreen'), 3300);
-  </script>
-</body>
-</html>
+    function appendCode(line, warn = false) {
+      const feed = document.getElementById('codeFeed');
+      const div = document.createElement('div');
+      if (warn) div.className = 'warn';
+      div.textContent = line;
+      feed.appendChild(div);
+      while (feed.children.length > 26) feed.removeChild(feed.firstChild);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function startScan() {
+      if (busy) return;
+      busy = true;
+
+      const btn = document.getElementById('predBtn');
+      const out = document.getElementById('multOut');
+      const tag = document.getElementById('tagOut');
+      const pct = document.getElementById('scanPct');
+      const state = document.getElementById('topState');
+      const path = document.getElementById('curvePath');
+
+      btn.disabled = true;
+      out.classList.remove('hit');
+      state.textContent = 'SCANNING...';
+      tag.textContent = 'CLIMBING / LOCKING';
+
+      const target = pick
